@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+import 'package:lists/settings_page.dart';
+import 'package:lists/variables.dart';
+import 'package:lists/widgets/title_card.dart';
+import 'package:lists/widgets/list_view.dart';
+import 'package:lists/widgets/add_bar.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter/cupertino.dart';
+
+
+class HomePage extends StatefulWidget {
+  const HomePage({Key? key}) : super(key: key);
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  String _txt = "";
+
+
+  @override
+  Widget build(BuildContext context) {
+          return Scaffold(
+            backgroundColor: Theme.of(context).colorScheme.background,
+            body: SafeArea(
+                child: Column(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        showModalBottomSheet(
+                          backgroundColor: Theme.of(context).colorScheme.surface,
+                            context: context,
+                            builder: (builder) {
+                              return SizedBox(
+                                child: Consumer<MyLists>(
+                                  builder: (context, myLists, child) {
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 20),
+                                      child: Stack(
+                                        children: [
+                                          Column(
+                                            children: [
+                                              Expanded(
+                                                    child: ListView.builder(
+                                                      physics: const BouncingScrollPhysics(),
+                                                      itemCount: myLists.severalLists.length,
+                                                      itemBuilder: (BuildContext context, int index) {
+                                                          return GestureDetector(
+                                                            onTap: () {
+                                                              myLists.changeList(index);
+                                                              Navigator.pop(context);
+                                                            },
+                                                            child: Dismissible(
+                                                              key: UniqueKey(),
+                                                              onDismissed: (direction) {
+                                                                myLists.deleteList(index);
+                                                              },
+                                                              child: Container(
+                                                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                                                child: Text(
+                                                                    myLists.severalLists[index].title,
+                                                                    style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          );
+                                                        }
+                                                    ),
+                                                  ),
+                                              const Divider(),
+                                              GestureDetector(
+                                                onTap: () {
+                                                    showDialog(
+                                                      context: context,
+                                                      builder: (_) => AlertDialog(
+                                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                                                        backgroundColor: Theme.of(context).colorScheme.surface,
+                                                        title: const Text(""),
+                                                        content: TextField(
+                                                          autofocus: true,
+                                                          decoration: InputDecoration(
+                                                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(100), borderSide: BorderSide.none),
+                                                            filled: true, fillColor: Theme.of(context).colorScheme.secondary,
+                                                          ),
+                                                          textCapitalization: TextCapitalization.sentences,
+                                                          onChanged: (txt) {_txt=txt;},
+                                                        ),
+                                                        actions: [CupertinoDialogAction(
+                                                            child: const Text("OK"), isDefaultAction: true,
+                                                              onPressed: () {if(_txt != "") {
+                                                                myLists.createList(_txt);
+                                                                _txt = "";
+                                                                Navigator.pop(context);
+                                                              }
+                                                            },
+                                                          )
+                                                        ],
+                                                      ),
+                                                    );
+                                                  },
+                                                child: Container(
+                                                  width: MediaQuery.of(context).size.width,
+                                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(Icons.add_box_rounded, color: Theme.of(context).colorScheme.primary),
+                                                      Text(
+                                                          " Add a new list",
+                                                          style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+                                                      ),
+                                                    ],
+                                                  )
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                          Positioned(
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(builder: (context) => const SettingsPage()),
+                                                );
+                                              },
+                                              child: Icon(Icons.info_outline_rounded, size: 36, color: Theme.of(context).colorScheme.primary,),
+                                            ),
+                                            top: 0, right: 20,
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }
+                                ),
+                              );
+                            }
+                        );
+                      },
+                      child: const TitleCard()
+                    ),
+                    Expanded(child: ItemsList()
+                    ),
+                    AddBar()
+                  ],
+                )
+            ),
+          );
+  }
+}
