@@ -12,8 +12,8 @@ The app simply allow you to make lists about whatever you want.
 
 ### Images
 <p align="center">
-  <img src="App_pres_1.png" alt="flutter alarm clock app" title="Screenshot1">
-  <img src="App_pres_2.png" alt="flutter alarm clock app" title="Screenshot2">
+  <img src="assets/App_pres_1.png" alt="flutter app" title="Screenshot1">
+  <img src="assets/App_pres_2.png" alt="flutter app" title="Screenshot2">
 </p>
 
 ### Get it and support
