@@ -1,8 +1,8 @@
 # lists
 
-This is an opensource app for Android.
+This is an opensource app made for Android.
 - Made with Flutter
-- Simple, fast and with a modern UI
+- Simple, fast and a modern UI
 
 The app simply allow you to make lists about whatever you want.
 
@@ -11,7 +11,10 @@ The app simply allow you to make lists about whatever you want.
 - Dark mode
 
 ### Images
-
+<p align="center">
+  <img src="App_pres_1.png" alt="flutter alarm clock app" title="Screenshot1">
+  <img src="App_pres_2.png" alt="flutter alarm clock app" title="Screenshot2">
+</p>
 
 ### Get it and support
 

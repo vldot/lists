@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lists/variables.dart';
 import 'package:provider/provider.dart';
 import 'package:hive/hive.dart';
+import 'package:ionicons/ionicons.dart';
 
 class ItemsList extends StatelessWidget {
   ItemsList({Key? key}) : super(key: key);
@@ -46,9 +47,19 @@ class ItemsList extends StatelessWidget {
                 ),
               );
               },
-            child: Icon(Icons.add_circle_rounded, size: 128, color: Theme.of(context).colorScheme.primary)
+            child: Icon(Ionicons.add_circle_outline, size: 128, color: Theme.of(context).colorScheme.primary)
         )
-        : myLists.severalLists[myLists.activeList].items.isEmpty? Image.asset("assets/empty.png", scale: 2)
+        : myLists.severalLists[myLists.activeList].items.isEmpty?
+            Center(
+              child: Container(
+                padding: EdgeInsets.all(32),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  color: Theme.of(context).colorScheme.onBackground.withOpacity(.05)
+                ),
+                  child: Icon(Ionicons.documents_outline, size: 96, color: Theme.of(context).colorScheme.onBackground.withOpacity(.6),)
+              ),
+            )
             : ListView.builder(
           physics: const BouncingScrollPhysics(),
           itemCount: myLists.severalLists[myLists.activeList].items.length,
@@ -69,7 +80,7 @@ class ItemsList extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.delete_rounded, color: Theme.of(context).colorScheme.onError),
+                      Icon(Ionicons.close_circle_outline, color: Theme.of(context).colorScheme.onError),
                       const SizedBox(width: 8,),
                       Expanded(child: Text("DELETE", style: TextStyle(color: Theme.of(context).colorScheme.onError, fontWeight: FontWeight.w600),)),
                     ],
@@ -85,20 +96,35 @@ class ItemsList extends StatelessWidget {
                     children: [
                       Expanded(child: Text("DELETE", textAlign: TextAlign.end, style: TextStyle(color: Theme.of(context).colorScheme.onError, fontWeight: FontWeight.w600))),
                       const SizedBox(width: 8,),
-                      Icon(Icons.delete_rounded, color: Theme.of(context).colorScheme.onError),
+                      Icon(Ionicons.close_circle_outline, color: Theme.of(context).colorScheme.onError),
                     ],
                   ),
                 ),
                 child: Container(
+                  width: MediaQuery.of(context).size.width,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(100),
                   ),
-                  child: Text(
-                    "-  " + myLists.severalLists[myLists.activeList].items[index],
-                    style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurface),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 2,
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(right: 12),
+                        height: 8, width: 8,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: index.isEven? Theme.of(context).colorScheme.primaryVariant : Theme.of(context).colorScheme.secondaryVariant
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          myLists.severalLists[myLists.activeList].items[index],
+                          style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurface),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

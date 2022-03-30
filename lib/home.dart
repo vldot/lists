@@ -6,7 +6,7 @@ import 'package:lists/widgets/list_view.dart';
 import 'package:lists/widgets/add_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/cupertino.dart';
-
+import 'package:ionicons/ionicons.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -104,7 +104,7 @@ class _HomePageState extends State<HomePage> {
                                                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                                                   child: Row(
                                                     children: [
-                                                      Icon(Icons.add_box_rounded, color: Theme.of(context).colorScheme.primary),
+                                                      Icon(Ionicons.add_circle, color: Theme.of(context).colorScheme.primary),
                                                       Text(
                                                           " Add a new list",
                                                           style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
@@ -123,7 +123,7 @@ class _HomePageState extends State<HomePage> {
                                                   MaterialPageRoute(builder: (context) => const SettingsPage()),
                                                 );
                                               },
-                                              child: Icon(Icons.info_outline_rounded, size: 36, color: Theme.of(context).colorScheme.primary,),
+                                              child: Icon(Ionicons.information_circle_outline, size: 36, color: Theme.of(context).colorScheme.primary,),
                                             ),
                                             top: 0, right: 20,
                                           ),

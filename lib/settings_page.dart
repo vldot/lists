@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:ionicons/ionicons.dart';
+
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({Key? key}) : super(key: key);
@@ -42,9 +44,8 @@ class SettingsPage extends StatelessWidget {
               padding: const EdgeInsets.all(28),
               child: Center(
                 child: Text("Hello\n"
-                    "I'm Arthur, developper in my free time. "
-                    "I love beautiful and simple apps. "
-                    "Hope you will like this one !",
+                    "I'm Arthur, the developper behind this app. "
+                    "Hope you will like it !",
                 style: TextStyle(fontSize: 16), textAlign: TextAlign.center,
                 ),
               ),
@@ -62,7 +63,7 @@ class SettingsPage extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: Row(
                   children: [
-                    Icon(Icons.code_rounded),
+                    Icon(Ionicons.code_slash_outline),
                     Text("   SOURCE CODE", style: TextStyle(
                       fontWeight: FontWeight.w600, fontSize: 13, letterSpacing: .8
                     ))
@@ -83,7 +84,7 @@ class SettingsPage extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: Row(
                   children: [
-                    Icon(Icons.support),
+                    Icon(Ionicons.cafe_outline),
                     Text("   SUPPORT ME", style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 13, letterSpacing: .8
                     ),)

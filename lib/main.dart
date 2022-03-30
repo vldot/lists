@@ -29,6 +29,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
           colorScheme: const ColorScheme(
               background: Color(0xffFFFFFF), onBackground: Colors.black,
@@ -37,7 +38,7 @@ class MyApp extends StatelessWidget {
               secondary: Color(0xFFE4E0FE), onSecondary: Color(0xff3B32AC),
               surface: Colors.white, onSurface: Colors.black,
               brightness: Brightness.light,
-              primaryVariant: Color(0xff3333FD), secondaryVariant: Color(0xff32b8cb)
+              primaryVariant: Color(0xffefb865), secondaryVariant: Color(0xff9cef65)
           ),
         fontFamily: GoogleFonts.workSans().fontFamily
       ),
@@ -49,7 +50,7 @@ class MyApp extends StatelessWidget {
                 secondary: Color(0xFF1E1C2D), onSecondary: Color(0xffADA3FA),
                 surface: Color(0xff212121), onSurface: Colors.white,
                 brightness: Brightness.dark,
-                primaryVariant: Color(0xff3333FD), secondaryVariant: Color(0xff32b8cb)
+                primaryVariant: Color(0xfffde7c2), secondaryVariant: Color(0xffd7fdc2)
             ),
             fontFamily: GoogleFonts.workSans().fontFamily
         ),
