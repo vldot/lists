@@ -60,7 +60,9 @@ class _HomePageState extends State<HomePage> {
                                                                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                                                                 child: Text(
                                                                     myLists.severalLists[index].title,
-                                                                    style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400),
+                                                                    style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400
+                                                                      , color: index == myLists.activeList? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onSurface.withOpacity(.5)
+                                                                    ),
                                                                 ),
                                                               ),
                                                             ),

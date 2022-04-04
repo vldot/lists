@@ -33,26 +33,26 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
           colorScheme: const ColorScheme(
               background: Color(0xffFFFFFF), onBackground: Colors.black,
-              onError: Color(0xffFF6532), error: Color(0xffFFEBD6),
-              primary: Color(0xff7265EF), onPrimary: Colors.white,
-              secondary: Color(0xFFE4E0FE), onSecondary: Color(0xff3B32AC),
+              onError: Color(0xff770A32), error: Color(0xffFEE4D7),
+              primary: Color(0xffCD48AC), onPrimary: Colors.white,
+              secondary: Color(0xFFFCDBE7), onSecondary: Color(0xff560D62),
               surface: Colors.white, onSurface: Colors.black,
               brightness: Brightness.light,
-              primaryVariant: Color(0xffefb865), secondaryVariant: Color(0xff9cef65)
+              primaryVariant: Color(0xff69cd48), secondaryVariant: Color(0xff48cdac)
           ),
-        fontFamily: GoogleFonts.workSans().fontFamily
+        fontFamily: GoogleFonts.rubik().fontFamily
       ),
         darkTheme: ThemeData(
             colorScheme: const ColorScheme(
                 background: Color(0xff121212), onBackground: Colors.white,
-                onError: Color(0xffFFB17C), error: Color(0xff2E1B14),
-                primary: Color(0xffCAC2FD), onPrimary: Colors.black,
-                secondary: Color(0xFF1E1C2D), onSecondary: Color(0xffADA3FA),
+                onError: Color(0xffFEC3AF), error: Color(0xff2A101A),
+                primary: Color(0xffFAB9D7), onPrimary: Colors.black,
+                secondary: Color(0xFF2E262A), onSecondary: Color(0xffFCDBE7),
                 surface: Color(0xff212121), onSurface: Colors.white,
                 brightness: Brightness.dark,
-                primaryVariant: Color(0xfffde7c2), secondaryVariant: Color(0xffd7fdc2)
+                primaryVariant: Color(0xffb9fabb), secondaryVariant: Color(0xffb9f8fa)
             ),
-            fontFamily: GoogleFonts.workSans().fontFamily
+            fontFamily: GoogleFonts.rubik().fontFamily
         ),
       home: const HomePage()
     );

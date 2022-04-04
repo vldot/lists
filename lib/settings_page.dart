@@ -52,7 +52,7 @@ class SettingsPage extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () {
-                launchUrl("https://codeberg.org/");
+                launchUrl("https://codeberg.org/arthurooo38/lists");
               },
               child: Container(
                 decoration: BoxDecoration(
