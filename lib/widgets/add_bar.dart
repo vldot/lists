@@ -20,16 +20,16 @@ class AddBar extends StatelessWidget {
           margin: const EdgeInsets.all(20), padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
-            color: Theme.of(context).colorScheme.secondary
+            color: Theme.of(context).colorScheme.surface
           ),
 
           child: TextField(
             controller: _controller,
             textCapitalization: TextCapitalization.sentences,
-            style: TextStyle(color: Theme.of(context).colorScheme.onSecondary),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             decoration: InputDecoration(
               hintText: "Add something ... ",
-              hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSecondary),
+              hintStyle: TextStyle(color: Theme.of(context).colorScheme.onSurface),
               border: InputBorder.none
             ),
             onSubmitted: (txt) {

@@ -29,7 +29,7 @@ class _HomePageState extends State<HomePage> {
                     GestureDetector(
                       onTap: () {
                         showModalBottomSheet(
-                          backgroundColor: Theme.of(context).colorScheme.surface,
+                          backgroundColor: Theme.of(context).colorScheme.background,
                             context: context,
                             builder: (builder) {
                               return SizedBox(
@@ -61,7 +61,7 @@ class _HomePageState extends State<HomePage> {
                                                                 child: Text(
                                                                     myLists.severalLists[index].title,
                                                                     style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400
-                                                                      , color: index == myLists.activeList? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onSurface.withOpacity(.5)
+                                                                      , color: index == myLists.activeList? Theme.of(context).colorScheme.onBackground : Theme.of(context).colorScheme.onBackground.withOpacity(.5)
                                                                     ),
                                                                 ),
                                                               ),
@@ -77,13 +77,13 @@ class _HomePageState extends State<HomePage> {
                                                       context: context,
                                                       builder: (_) => AlertDialog(
                                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-                                                        backgroundColor: Theme.of(context).colorScheme.surface,
+                                                        backgroundColor: Theme.of(context).colorScheme.background,
                                                         title: const Text(""),
                                                         content: TextField(
                                                           autofocus: true,
                                                           decoration: InputDecoration(
                                                             border: OutlineInputBorder(borderRadius: BorderRadius.circular(100), borderSide: BorderSide.none),
-                                                            filled: true, fillColor: Theme.of(context).colorScheme.secondary,
+                                                            filled: true, fillColor: Theme.of(context).colorScheme.surface,
                                                           ),
                                                           textCapitalization: TextCapitalization.sentences,
                                                           onChanged: (txt) {_txt=txt;},
@@ -106,10 +106,10 @@ class _HomePageState extends State<HomePage> {
                                                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                                                   child: Row(
                                                     children: [
-                                                      Icon(Ionicons.add_circle, color: Theme.of(context).colorScheme.primary),
+                                                      Icon(Ionicons.add_circle, color: Theme.of(context).colorScheme.secondary),
                                                       Text(
                                                           " Add a new list",
-                                                          style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+                                                          style: TextStyle(fontSize: 20, color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w600),
                                                       ),
                                                     ],
                                                   )
@@ -125,7 +125,7 @@ class _HomePageState extends State<HomePage> {
                                                   MaterialPageRoute(builder: (context) => const SettingsPage()),
                                                 );
                                               },
-                                              child: Icon(Ionicons.information_circle_outline, size: 36, color: Theme.of(context).colorScheme.primary,),
+                                              child: Icon(Ionicons.information_circle_outline, size: 36, color: Theme.of(context).colorScheme.secondary,),
                                             ),
                                             top: 0, right: 20,
                                           ),

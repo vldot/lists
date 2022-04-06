@@ -32,25 +32,25 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
           colorScheme: const ColorScheme(
-              background: Color(0xffFFFFFF), onBackground: Colors.black,
-              onError: Color(0xff770A32), error: Color(0xffFEE4D7),
-              primary: Color(0xffCD48AC), onPrimary: Colors.white,
-              secondary: Color(0xFFFCDBE7), onSecondary: Color(0xff560D62),
-              surface: Colors.white, onSurface: Colors.black,
+              background: Color(0xffFBFCFF), onBackground: Colors.black,
+              onError: Color(0xff804440), error: Color(0xffFBDBD9),
+              primary: Color(0xffD9E8FB), onPrimary: Color(0xff0A2F5E),
+              secondary: Color(0xFFABCCF6), onSecondary: Color(0xFFABCCF6),
+              surface: Color(0xFFEAF2FD), onSurface: Color(0xff5E6165),
               brightness: Brightness.light,
-              primaryVariant: Color(0xff69cd48), secondaryVariant: Color(0xff48cdac)
+              primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
           ),
         fontFamily: GoogleFonts.rubik().fontFamily
       ),
         darkTheme: ThemeData(
             colorScheme: const ColorScheme(
                 background: Color(0xff121212), onBackground: Colors.white,
-                onError: Color(0xffFEC3AF), error: Color(0xff2A101A),
-                primary: Color(0xffFAB9D7), onPrimary: Colors.black,
-                secondary: Color(0xFF2E262A), onSecondary: Color(0xffFCDBE7),
-                surface: Color(0xff212121), onSurface: Colors.white,
+                onError: Color(0xff804440), error: Color(0xffFBDBD9),
+                primary: Color(0xffD9E8FB), onPrimary: Color(0xff0A2F5E),
+                secondary: Color(0xffD9E8FB), onSecondary: Color(0xffD9E8FB),
+                surface: Color(0xff051932), onSurface: Color(0xffB5BCC6),
                 brightness: Brightness.dark,
-                primaryVariant: Color(0xffb9fabb), secondaryVariant: Color(0xffb9f8fa)
+                primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
             ),
             fontFamily: GoogleFonts.rubik().fontFamily
         ),

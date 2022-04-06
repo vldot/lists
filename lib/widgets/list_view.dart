@@ -23,13 +23,13 @@ class ItemsList extends StatelessWidget {
                 context: context,
                 builder: (_) => AlertDialog(
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-                  backgroundColor: Theme.of(context).colorScheme.surface,
+                  backgroundColor: Theme.of(context).colorScheme.background,
                   title: const Text(""),
                   content: TextField(
                     autofocus: true,
                     decoration: InputDecoration(
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(100), borderSide: BorderSide.none),
-                      filled: true, fillColor: Theme.of(context).colorScheme.secondary,
+                      filled: true, fillColor: Theme.of(context).colorScheme.surface,
                     ),
                     textCapitalization: TextCapitalization.sentences,
                     onChanged: (txt) {_txt=txt;},
@@ -119,7 +119,7 @@ class ItemsList extends StatelessWidget {
                       Expanded(
                         child: Text(
                           myLists.severalLists[myLists.activeList].items[index],
-                          style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurface),
+                          style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onBackground),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 2,
                         ),
