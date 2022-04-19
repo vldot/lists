@@ -22,7 +22,7 @@ class TitleCard extends StatelessWidget {
                   const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
-                borderRadius: BorderRadius.circular(100),
+                borderRadius: BorderRadius.circular(borderRadius),
               ),
               child: Row(
                 children: [

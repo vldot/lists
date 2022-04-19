@@ -22,13 +22,13 @@ class ItemsList extends StatelessWidget {
               showDialog(
                 context: context,
                 builder: (_) => AlertDialog(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
                   backgroundColor: Theme.of(context).colorScheme.background,
                   title: const Text(""),
                   content: TextField(
                     autofocus: true,
                     decoration: InputDecoration(
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(100), borderSide: BorderSide.none),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(borderRadius), borderSide: BorderSide.none),
                       filled: true, fillColor: Theme.of(context).colorScheme.surface,
                     ),
                     textCapitalization: TextCapitalization.sentences,
@@ -54,14 +54,17 @@ class ItemsList extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.all(32),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(borderRadius),
                   color: Theme.of(context).colorScheme.onBackground.withOpacity(.05)
                 ),
                   child: Icon(Ionicons.documents_outline, size: 96, color: Theme.of(context).colorScheme.onBackground.withOpacity(.6),)
               ),
             )
-            : ListView.builder(
+            : ListView.separated(
           physics: const BouncingScrollPhysics(),
+          separatorBuilder: (BuildContext context, int index) {
+            return Divider(indent: 80, endIndent: 40, height: 1,);
+          },
           itemCount: myLists.severalLists[myLists.activeList].items.length,
           itemBuilder: (BuildContext context, int index) {
             return Padding(
@@ -75,7 +78,7 @@ class ItemsList extends StatelessWidget {
                 background: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
+                    borderRadius: BorderRadius.circular(borderRadius),
                     color: Theme.of(context).colorScheme.error
                   ),
                   child: Row(
@@ -89,7 +92,7 @@ class ItemsList extends StatelessWidget {
                 secondaryBackground: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
+                      borderRadius: BorderRadius.circular(borderRadius),
                       color: Theme.of(context).colorScheme.error
                   ),
                   child: Row(
@@ -100,31 +103,38 @@ class ItemsList extends StatelessWidget {
                     ],
                   ),
                 ),
-                child: Container(
-                  width: MediaQuery.of(context).size.width,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(right: 12),
-                        height: 8, width: 8,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: index.isEven? Theme.of(context).colorScheme.primaryVariant : Theme.of(context).colorScheme.secondaryVariant
+                child: GestureDetector(
+                  onTap: () {
+                    myLists.checkItem(index);
+                  },
+                  child: AnimatedContainer(
+                    duration: Duration(milliseconds: 150),
+                    width: MediaQuery.of(context).size.width,
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(borderRadius),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          margin: EdgeInsets.only(right: 16),
+                          height: 20, width: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Theme.of(context).colorScheme.primaryVariant, width: 2),
+                            color: myLists.severalLists[myLists.activeList].checks[index]? Theme.of(context).colorScheme.primaryVariant : Colors.transparent
+                          ),
                         ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          myLists.severalLists[myLists.activeList].items[index],
-                          style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onBackground),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 2,
+                        Expanded(
+                          child: Text(
+                            myLists.severalLists[myLists.activeList].items[index],
+                            style: TextStyle(fontSize: 16, color: myLists.severalLists[myLists.activeList].checks[index]? Theme.of(context).colorScheme.onBackground.withOpacity(.5) : Theme.of(context).colorScheme.onBackground),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

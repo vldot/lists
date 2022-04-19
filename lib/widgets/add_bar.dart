@@ -19,7 +19,7 @@ class AddBar extends StatelessWidget {
           width: MediaQuery.of(context).size.width,
           margin: const EdgeInsets.all(20), padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(borderRadius),
             color: Theme.of(context).colorScheme.surface
           ),
 

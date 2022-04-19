@@ -76,13 +76,13 @@ class _HomePageState extends State<HomePage> {
                                                     showDialog(
                                                       context: context,
                                                       builder: (_) => AlertDialog(
-                                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
                                                         backgroundColor: Theme.of(context).colorScheme.background,
                                                         title: const Text(""),
                                                         content: TextField(
                                                           autofocus: true,
                                                           decoration: InputDecoration(
-                                                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(100), borderSide: BorderSide.none),
+                                                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(borderRadius), borderSide: BorderSide.none),
                                                             filled: true, fillColor: Theme.of(context).colorScheme.surface,
                                                           ),
                                                           textCapitalization: TextCapitalization.sentences,

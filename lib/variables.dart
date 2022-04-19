@@ -4,6 +4,7 @@ import 'package:hive/hive.dart';
 part 'variables.g.dart';
 
 
+double borderRadius = 16;
 
 
 @HiveType(typeId: 0)
@@ -14,6 +15,8 @@ class OneList{
   late String title = "Title";
   @HiveField(2)
   late List items = [];
+  @HiveField(3)
+  late List checks = [];
 
   OneList(this.title, this.items);
 }
@@ -23,19 +26,27 @@ class MyLists extends ChangeNotifier{
   List<dynamic> severalLists = [];
   int activeList = 0;
 
+
   void get() {
     severalLists = box.get("lists")?? [];
     print("ok");
   }
 
   void addItem(String txt) {
-    if(txt !="") {severalLists[activeList].items.add(txt);}
+    if(txt !="") {severalLists[activeList].items.add(txt); severalLists[activeList].checks.add(false);}
     notifyListeners();
     box.put("lists", severalLists);
   }
 
   void removeItem(int i) {
     severalLists[activeList].items.removeAt(i);
+    severalLists[activeList].checks.removeAt(i);
+    notifyListeners();
+    box.put("lists", severalLists);
+  }
+
+  void checkItem(int i) {
+    severalLists[activeList].checks[i] = !severalLists[activeList].checks[i];
     notifyListeners();
     box.put("lists", severalLists);
   }

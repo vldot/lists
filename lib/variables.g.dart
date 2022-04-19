@@ -19,19 +19,23 @@ class OneListAdapter extends TypeAdapter<OneList> {
     return OneList(
       fields[1] as String,
       (fields[2] as List).cast<dynamic>(),
-    )..created = fields[0] as DateTime;
+    )
+      ..created = fields[0] as DateTime
+      ..checks = (fields[3] as List).cast<dynamic>();
   }
 
   @override
   void write(BinaryWriter writer, OneList obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
       ..write(obj.created)
       ..writeByte(1)
       ..write(obj.title)
       ..writeByte(2)
-      ..write(obj.items);
+      ..write(obj.items)
+      ..writeByte(3)
+      ..write(obj.checks);
   }
 
   @override

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:ionicons/ionicons.dart';
-
+import 'package:lists/variables.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({Key? key}) : super(key: key);
@@ -22,7 +22,7 @@ class SettingsPage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
-                borderRadius: BorderRadius.circular(100),
+                borderRadius: BorderRadius.circular(borderRadius),
               ),
               child: Container(
                 width: MediaQuery.of(context).size.width - 80,
@@ -56,7 +56,7 @@ class SettingsPage extends StatelessWidget {
               },
               child: Container(
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
+                    borderRadius: BorderRadius.circular(borderRadius),
                     border: Border.all(color: Theme.of(context).colorScheme.onBackground.withOpacity(.1))
                 ),
                 margin: const EdgeInsets.symmetric(horizontal: 40, vertical: 8),
@@ -77,7 +77,7 @@ class SettingsPage extends StatelessWidget {
               },
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(borderRadius),
                   border: Border.all(color: Theme.of(context).colorScheme.onBackground.withOpacity(.1))
                 ),
                 margin: const EdgeInsets.symmetric(horizontal: 40, vertical: 8),
