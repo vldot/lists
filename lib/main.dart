@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:lists/home.dart';
 import 'package:provider/provider.dart';
 import 'package:lists/variables.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 void  main() async {
@@ -40,7 +39,7 @@ class MyApp extends StatelessWidget {
               brightness: Brightness.light,
               primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
           ),
-        fontFamily: GoogleFonts.rubik().fontFamily
+        fontFamily: "Rubik"
       ),
         darkTheme: ThemeData(
             colorScheme: const ColorScheme(
@@ -48,11 +47,11 @@ class MyApp extends StatelessWidget {
                 onError: Color(0xff804440), error: Color(0xffFBDBD9),
                 primary: Color(0xffD9E8FB), onPrimary: Color(0xff0A2F5E),
                 secondary: Color(0xffD9E8FB), onSecondary: Color(0xffD9E8FB),
-                surface: Color(0xff051932), onSurface: Color(0xffB5BCC6),
+                surface: Color(0xff36393C), onSurface: Color(0xffB5BCC6),
                 brightness: Brightness.dark,
                 primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
             ),
-            fontFamily: GoogleFonts.rubik().fontFamily
+            fontFamily: "Rubik"
         ),
       home: const HomePage()
     );

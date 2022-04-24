@@ -29,6 +29,7 @@ class _HomePageState extends State<HomePage> {
                     GestureDetector(
                       onTap: () {
                         showModalBottomSheet(
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(borderRadius))),
                           backgroundColor: Theme.of(context).colorScheme.background,
                             context: context,
                             builder: (builder) {
@@ -43,29 +44,35 @@ class _HomePageState extends State<HomePage> {
                                             children: [
                                               Expanded(
                                                     child: ListView.builder(
-                                                      physics: const BouncingScrollPhysics(),
                                                       itemCount: myLists.severalLists.length,
                                                       itemBuilder: (BuildContext context, int index) {
-                                                          return GestureDetector(
-                                                            onTap: () {
-                                                              myLists.changeList(index);
-                                                              Navigator.pop(context);
-                                                            },
-                                                            child: Dismissible(
-                                                              key: UniqueKey(),
-                                                              onDismissed: (direction) {
-                                                                myLists.deleteList(index);
-                                                              },
-                                                              child: Container(
-                                                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                                                                child: Text(
-                                                                    myLists.severalLists[index].title,
-                                                                    style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400
-                                                                      , color: index == myLists.activeList? Theme.of(context).colorScheme.onBackground : Theme.of(context).colorScheme.onBackground.withOpacity(.5)
-                                                                    ),
+                                                          return Row(
+                                                            children: [
+                                                              Padding(
+                                                                padding: const EdgeInsets.only(left: 20),
+                                                                child: GestureDetector(
+                                                                  onTap: () {
+                                                                    myLists.deleteList(index);
+                                                                  },
+                                                                  child: Icon(Ionicons.remove_circle_outline, color: Theme.of(context).colorScheme.error, size: 24),
                                                                 ),
                                                               ),
-                                                            ),
+                                                              GestureDetector(
+                                                                onTap: () {
+                                                                  myLists.changeList(index);
+                                                                  Navigator.pop(context);
+                                                                },
+                                                                child: Container(
+                                                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                                                  child: Text(
+                                                                      myLists.severalLists[index].title,
+                                                                      style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400
+                                                                        , color: index == myLists.activeList? Theme.of(context).colorScheme.onBackground : Theme.of(context).colorScheme.onBackground.withOpacity(.5)
+                                                                      ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
                                                           );
                                                         }
                                                     ),
