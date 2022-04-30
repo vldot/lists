@@ -52,23 +52,30 @@ class _HomePageState extends State<HomePage> {
                                                                 padding: const EdgeInsets.only(left: 20),
                                                                 child: GestureDetector(
                                                                   onTap: () {
+                                                                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                                                                      content: Text("Long press to delete"),
+                                                                    ));
+                                                                  },
+                                                                  onLongPress: () {
                                                                     myLists.deleteList(index);
                                                                   },
                                                                   child: Icon(Ionicons.remove_circle_outline, color: Theme.of(context).colorScheme.error, size: 24),
                                                                 ),
                                                               ),
-                                                              GestureDetector(
-                                                                onTap: () {
-                                                                  myLists.changeList(index);
-                                                                  Navigator.pop(context);
-                                                                },
-                                                                child: Container(
-                                                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                                                                  child: Text(
-                                                                      myLists.severalLists[index].title,
-                                                                      style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400
-                                                                        , color: index == myLists.activeList? Theme.of(context).colorScheme.onBackground : Theme.of(context).colorScheme.onBackground.withOpacity(.5)
-                                                                      ),
+                                                              Expanded(
+                                                                child: GestureDetector(
+                                                                  onTap: () {
+                                                                    myLists.changeList(index);
+                                                                    Navigator.pop(context);
+                                                                  },
+                                                                  child: Container(
+                                                                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                                                    child: Text(
+                                                                        myLists.severalLists[index].title,
+                                                                        style: TextStyle(fontSize: 20, fontWeight: index == myLists.activeList? FontWeight.w800 : FontWeight.w400
+                                                                          , color: index == myLists.activeList? Theme.of(context).colorScheme.onBackground : Theme.of(context).colorScheme.onBackground.withOpacity(.5)
+                                                                        ),
+                                                                    ),
                                                                   ),
                                                                 ),
                                                               ),

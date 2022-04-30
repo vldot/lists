@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
               brightness: Brightness.light,
               primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
           ),
-        fontFamily: "Rubik"
+          fontFamily: "Rubik"
       ),
         darkTheme: ThemeData(
             colorScheme: const ColorScheme(

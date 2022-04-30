@@ -12,136 +12,199 @@ class ItemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<MyLists>(
-      builder: (context, myLists, child) {
-        var box = Hive.box<List<dynamic>>("listsBox");
-        myLists.severalLists = box.get("lists")?? [];
-        return myLists.severalLists.isEmpty? GestureDetector(
-            onTap: () {
-              MyLists().get();
-              showDialog(
-                context: context,
-                builder: (_) => AlertDialog(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
-                  backgroundColor: Theme.of(context).colorScheme.background,
-                  title: const Text(""),
-                  content: TextField(
-                    autofocus: true,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(borderRadius), borderSide: BorderSide.none),
-                      filled: true, fillColor: Theme.of(context).colorScheme.surface,
+    return Consumer<MyLists>(builder: (context, myLists, child) {
+      var box = Hive.box<List<dynamic>>("listsBox");
+      myLists.severalLists = box.get("lists") ?? [];
+      return myLists.severalLists.isEmpty
+          ? GestureDetector(
+              onTap: () {
+                MyLists().get();
+                showDialog(
+                  context: context,
+                  builder: (_) => AlertDialog(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(borderRadius)),
+                    backgroundColor: Theme.of(context).colorScheme.background,
+                    title: const Text(""),
+                    content: TextField(
+                      autofocus: true,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(borderRadius),
+                            borderSide: BorderSide.none),
+                        filled: true,
+                        fillColor: Theme.of(context).colorScheme.surface,
+                      ),
+                      textCapitalization: TextCapitalization.sentences,
+                      onChanged: (txt) {
+                        _txt = txt;
+                      },
                     ),
-                    textCapitalization: TextCapitalization.sentences,
-                    onChanged: (txt) {_txt=txt;},
-                  ),
-                  actions: [CupertinoDialogAction(
-                        child: const Text("OK"), isDefaultAction: true,
-                        onPressed: () {if(_txt != "") {
+                    actions: [
+                      CupertinoDialogAction(
+                        child: const Text("OK"),
+                        isDefaultAction: true,
+                        onPressed: () {
+                          if (_txt != "") {
                             myLists.createList(_txt);
                             _txt = "";
                             Navigator.pop(context);
                           }
                         },
-                    ),
-                  ],
-                ),
-              );
+                      ),
+                    ],
+                  ),
+                );
               },
-            child: Icon(Ionicons.add_circle_outline, size: 128, color: Theme.of(context).colorScheme.primary)
-        )
-        : myLists.severalLists[myLists.activeList].items.isEmpty?
-            Center(
-              child: Container(
-                padding: EdgeInsets.all(32),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(borderRadius),
-                  color: Theme.of(context).colorScheme.onBackground.withOpacity(.05)
-                ),
-                  child: Icon(Ionicons.documents_outline, size: 96, color: Theme.of(context).colorScheme.onBackground.withOpacity(.6),)
-              ),
-            )
-            : ListView.separated(
-          physics: const BouncingScrollPhysics(),
-          separatorBuilder: (BuildContext context, int index) {
-            return Divider(indent: 80, endIndent: 40, height: 1,);
-          },
-          itemCount: myLists.severalLists[myLists.activeList].items.length,
-          itemBuilder: (BuildContext context, int index) {
-            return Padding(
-              key: UniqueKey(),
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Dismissible(
-                key: Key(myLists.severalLists[myLists.activeList].items[index]),
-                onDismissed: (direction) {
-                  myLists.removeItem(index);
-                },
-                background: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(borderRadius),
-                    color: Theme.of(context).colorScheme.error
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(Ionicons.close_circle_outline, color: Theme.of(context).colorScheme.onError),
-                      const SizedBox(width: 8,),
-                      Expanded(child: Text("DELETE", style: TextStyle(color: Theme.of(context).colorScheme.onError, fontWeight: FontWeight.w600),)),
-                    ],
-                  ),
-                ),
-                secondaryBackground: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(borderRadius),
-                      color: Theme.of(context).colorScheme.error
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text("DELETE", textAlign: TextAlign.end, style: TextStyle(color: Theme.of(context).colorScheme.onError, fontWeight: FontWeight.w600))),
-                      const SizedBox(width: 8,),
-                      Icon(Ionicons.close_circle_outline, color: Theme.of(context).colorScheme.onError),
-                    ],
-                  ),
-                ),
-                child: GestureDetector(
-                  onTap: () {
-                    myLists.checkItem(index);
+              child: Icon(Ionicons.add_circle_outline,
+                  size: 128, color: Theme.of(context).colorScheme.primary))
+          : myLists.severalLists[myLists.activeList].items.isEmpty
+              ? Center(
+                  child: Container(
+                      padding: EdgeInsets.all(32),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(borderRadius),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onBackground
+                              .withOpacity(.05)),
+                      child: Icon(
+                        Ionicons.documents_outline,
+                        size: 96,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onBackground
+                            .withOpacity(.6),
+                      )),
+                )
+              : ListView.separated(
+                  separatorBuilder: (BuildContext context, int index) {
+                    return Divider(
+                      indent: 80,
+                      endIndent: 40,
+                      height: 1,
+                    );
                   },
-                  child: AnimatedContainer(
-                    duration: Duration(milliseconds: 150),
-                    width: MediaQuery.of(context).size.width,
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(borderRadius),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          margin: EdgeInsets.only(right: 16),
-                          height: 20, width: 20,
+                  itemCount:
+                      myLists.severalLists[myLists.activeList].items.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return Padding(
+                      key: UniqueKey(),
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Dismissible(
+                        key: Key(myLists
+                            .severalLists[myLists.activeList].items[index]),
+                        onDismissed: (direction) {
+                          myLists.removeItem(index);
+                        },
+                        background: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
                           decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Theme.of(context).colorScheme.primaryVariant, width: 2),
-                            color: myLists.severalLists[myLists.activeList].checks[index]? Theme.of(context).colorScheme.primaryVariant : Colors.transparent
+                              borderRadius: BorderRadius.circular(borderRadius),
+                              color: Theme.of(context).colorScheme.error),
+                          child: Row(
+                            children: [
+                              Icon(Ionicons.close_circle_outline,
+                                  color: Theme.of(context).colorScheme.onError),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              Expanded(
+                                  child: Text(
+                                "DELETE",
+                                style: TextStyle(
+                                    color:
+                                        Theme.of(context).colorScheme.onError,
+                                    fontWeight: FontWeight.w600),
+                              )),
+                            ],
                           ),
                         ),
-                        Expanded(
-                          child: Text(
-                            myLists.severalLists[myLists.activeList].items[index],
-                            style: TextStyle(fontSize: 16, color: myLists.severalLists[myLists.activeList].checks[index]? Theme.of(context).colorScheme.onBackground.withOpacity(.5) : Theme.of(context).colorScheme.onBackground),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 2,
+                        secondaryBackground: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(borderRadius),
+                              color: Theme.of(context).colorScheme.error),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: Text("DELETE",
+                                      textAlign: TextAlign.end,
+                                      style: TextStyle(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onError,
+                                          fontWeight: FontWeight.w600))),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              Icon(Ionicons.close_circle_outline,
+                                  color: Theme.of(context).colorScheme.onError),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }
-        );
-      }
-    );
+                        child: GestureDetector(
+                          onTap: () {
+                            myLists.checkItem(index);
+                          },
+                          child: Container(
+                            width: MediaQuery.of(context).size.width,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 18),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(borderRadius),
+                            ),
+                            child: Row(
+                              children: [
+                                AnimatedCrossFade(
+                                  crossFadeState: myLists
+                                      .severalLists[myLists.activeList]
+                                      .checks[index]
+                                      ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                                  duration: Duration(milliseconds: 300),
+                                  firstChild: Container(
+                                    margin: EdgeInsets.only(right: 16),
+                                    height: 20,
+                                    width: 20,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primaryVariant,
+                                            width: 2),
+                                    ),
+                                  ),
+                                  secondChild: Icon(Ionicons.checkmark_outline, size: 20, color: Theme.of(context).colorScheme.primaryVariant),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    myLists.severalLists[myLists.activeList]
+                                        .items[index],
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: myLists
+                                                .severalLists[
+                                                    myLists.activeList]
+                                                .checks[index]
+                                            ? Theme.of(context)
+                                                .colorScheme
+                                                .onBackground
+                                                .withOpacity(.4)
+                                            : Theme.of(context)
+                                                .colorScheme
+                                                .onBackground),
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 2,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  });
+    });
   }
 }
