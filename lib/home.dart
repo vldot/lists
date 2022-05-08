@@ -52,11 +52,6 @@ class _HomePageState extends State<HomePage> {
                                                                 padding: const EdgeInsets.only(left: 20),
                                                                 child: GestureDetector(
                                                                   onTap: () {
-                                                                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                                                                      content: Text("Long press to delete"),
-                                                                    ));
-                                                                  },
-                                                                  onLongPress: () {
                                                                     myLists.deleteList(index);
                                                                   },
                                                                   child: Icon(Ionicons.remove_circle_outline, color: Theme.of(context).colorScheme.error, size: 24),

@@ -156,26 +156,33 @@ class ItemsList extends StatelessWidget {
                             ),
                             child: Row(
                               children: [
-                                AnimatedCrossFade(
-                                  crossFadeState: myLists
-                                      .severalLists[myLists.activeList]
-                                      .checks[index]
-                                      ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                                  duration: Duration(milliseconds: 300),
-                                  firstChild: Container(
-                                    margin: EdgeInsets.only(right: 16),
-                                    height: 20,
-                                    width: 20,
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primaryVariant,
-                                            width: 2),
-                                    ),
-                                  ),
-                                  secondChild: Icon(Ionicons.checkmark_outline, size: 20, color: Theme.of(context).colorScheme.primaryVariant),
+                                AnimatedSwitcher(
+                                  duration: Duration(milliseconds: 400),
+                                  child: !myLists
+                                          .severalLists[myLists.activeList]
+                                          .checks[index]
+                                      ? Container(
+                                          margin: EdgeInsets.only(right: 16),
+                                          height: 20,
+                                          width: 20,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .primaryVariant,
+                                                width: 2),
+                                          ),
+                                        )
+                                      : Padding(
+                                          padding:
+                                              const EdgeInsets.only(right: 16),
+                                          child: Icon(Ionicons.checkmark_sharp,
+                                              size: 20,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .primaryVariant),
+                                        ),
                                 ),
                                 Expanded(
                                   child: Text(
