@@ -157,7 +157,7 @@ class ItemsList extends StatelessWidget {
                             child: Row(
                               children: [
                                 AnimatedSwitcher(
-                                  duration: Duration(milliseconds: 400),
+                                  duration: Duration(milliseconds: 300),
                                   child: !myLists
                                           .severalLists[myLists.activeList]
                                           .checks[index]
@@ -189,6 +189,9 @@ class ItemsList extends StatelessWidget {
                                     myLists.severalLists[myLists.activeList]
                                         .items[index],
                                     style: TextStyle(
+                                        decoration: myLists.severalLists[myLists.activeList].checks[index]
+                                            ? TextDecoration.lineThrough
+                                            : TextDecoration.none,
                                         fontSize: 16,
                                         color: myLists
                                                 .severalLists[
