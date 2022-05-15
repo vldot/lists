@@ -16,48 +16,53 @@ class TitleCard extends StatelessWidget {
       myLists.severalLists = box.get("lists") ?? [];
       return myLists.severalLists.isEmpty
           ? Container()
-          : Container(
-              margin: const EdgeInsets.all(20),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
-                borderRadius: BorderRadius.circular(borderRadius),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      width: MediaQuery.of(context).size.width - 80,
-                      height: 48,
-                      child: Center(
-                        child: AutoSizeText(
-                          myLists.severalLists[myLists.activeList].title,
-                          style: TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.w600,
-                              color:
-                                  Theme.of(context).colorScheme.onPrimary,
-                              letterSpacing: 1.2),
-                          overflow: TextOverflow.fade,
-                          maxLines: 2,
-                          maxFontSize: 36,
-                          minFontSize: 18,
+          : Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: PhysicalModel(
+              elevation: 2, color: Colors.transparent, borderRadius: BorderRadius.circular(borderRadius),
+              child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.primary,
+                    borderRadius: BorderRadius.circular(borderRadius),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          width: MediaQuery.of(context).size.width - 80,
+                          height: 48,
+                          child: Center(
+                            child: AutoSizeText(
+                              myLists.severalLists[myLists.activeList].title,
+                              style: TextStyle(
+                                  fontSize: 32,
+                                  fontWeight: FontWeight.w600,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                  letterSpacing: 1.2),
+                              overflow: TextOverflow.fade,
+                              maxLines: 2,
+                              maxFontSize: 36,
+                              minFontSize: 18,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                      Icon(
+                        Ionicons.caret_down_circle,
+                        size: 24,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onPrimary
+                            .withOpacity(.85),
+                      )
+                    ],
                   ),
-                  Icon(
-                    Ionicons.caret_down_circle,
-                    size: 24,
-                    color: Theme.of(context)
-                        .colorScheme
-                        .onPrimary
-                        .withOpacity(.85),
-                  )
-                ],
-              ),
-            );
+                ),
+            ),
+          );
     });
   }
 }

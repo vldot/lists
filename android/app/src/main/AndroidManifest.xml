@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.lists">
+    <uses-permission android:name="android.permission.VIBRATE"/>
     <application
         android:label="lists"
         android:icon="@mipmap/ic_launcher">

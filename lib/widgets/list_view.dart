@@ -4,10 +4,16 @@ import 'package:lists/variables.dart';
 import 'package:provider/provider.dart';
 import 'package:hive/hive.dart';
 import 'package:ionicons/ionicons.dart';
+import 'package:flutter_vibrate/flutter_vibrate.dart';
 
-class ItemsList extends StatelessWidget {
+class ItemsList extends StatefulWidget {
   ItemsList({Key? key}) : super(key: key);
 
+  @override
+  State<ItemsList> createState() => _ItemsListState();
+}
+
+class _ItemsListState extends State<ItemsList> {
   String _txt = "";
 
   @override
@@ -146,6 +152,7 @@ class ItemsList extends StatelessWidget {
                         child: GestureDetector(
                           onTap: () {
                             myLists.checkItem(index);
+                            Vibrate.feedback(FeedbackType.selection);
                           },
                           child: Container(
                             width: MediaQuery.of(context).size.width,
@@ -185,27 +192,30 @@ class ItemsList extends StatelessWidget {
                                         ),
                                 ),
                                 Expanded(
-                                  child: Text(
-                                    myLists.severalLists[myLists.activeList]
-                                        .items[index],
+                                  child: AnimatedDefaultTextStyle(
+                                    duration: Duration(milliseconds: 500),
                                     style: TextStyle(
                                         decoration: myLists.severalLists[myLists.activeList].checks[index]
                                             ? TextDecoration.lineThrough
                                             : TextDecoration.none,
                                         fontSize: 16,
                                         color: myLists
-                                                .severalLists[
-                                                    myLists.activeList]
-                                                .checks[index]
+                                            .severalLists[
+                                        myLists.activeList]
+                                            .checks[index]
                                             ? Theme.of(context)
-                                                .colorScheme
-                                                .onBackground
-                                                .withOpacity(.4)
+                                            .colorScheme
+                                            .onBackground
+                                            .withOpacity(.4)
                                             : Theme.of(context)
-                                                .colorScheme
-                                                .onBackground),
-                                    overflow: TextOverflow.ellipsis,
-                                    maxLines: 2,
+                                            .colorScheme
+                                            .onBackground),
+                                    child: Text(
+                                      myLists.severalLists[myLists.activeList]
+                                          .items[index],
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 2,
+                                    ),
                                   ),
                                 ),
                               ],

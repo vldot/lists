@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
               onError: Color(0xff804440), error: Color(0xffFBDBD9),
               primary: Color(0xffD9E8FB), onPrimary: Color(0xff0A2F5E),
               secondary: Color(0xFFABCCF6), onSecondary: Color(0xFFABCCF6),
-              surface: Color(0xFFEAF2FD), onSurface: Color(0xff5E6165),
+              surface: Color(0xFFEAEAEA), onSurface: Color(0xff5E6165),
               brightness: Brightness.light,
               primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
           ),
@@ -47,7 +47,7 @@ class MyApp extends StatelessWidget {
                 onError: Color(0xff804440), error: Color(0xffFBDBD9),
                 primary: Color(0xffD9E8FB), onPrimary: Color(0xff0A2F5E),
                 secondary: Color(0xffD9E8FB), onSecondary: Color(0xffD9E8FB),
-                surface: Color(0xff36393C), onSurface: Color(0xffB5BCC6),
+                surface: Color(0xff2A2A2A), onSurface: Color(0xffB5BCC6),
                 brightness: Brightness.dark,
                 primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
             ),
