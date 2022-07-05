@@ -31,13 +31,13 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
           colorScheme: const ColorScheme(
-              background: Color(0xffFBFCFF), onBackground: Colors.black,
-              onError: Color(0xff804440), error: Color(0xffFBDBD9),
-              primary: Color(0xffD9E8FB), onPrimary: Color(0xff0A2F5E),
-              secondary: Color(0xFFABCCF6), onSecondary: Color(0xFFABCCF6),
-              surface: Color(0xFFEAEAEA), onSurface: Color(0xff5E6165),
+              background: Color(0xffffffff), onBackground: Color(0xFF212121),
+              onError: Color(0xfffa7887), error: Colors.white,
+              primary: Color(0xffE9EAFF), onPrimary: Color(0xff8189FF),
+              secondary: Color(0xfffffcd6), onSecondary: Color(0xFF000000),
+              surface: Color(0xFFF5F5F5), onSurface: Color(0xFFBFBFBF),
               brightness: Brightness.light,
-              primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
+              primaryVariant: Color(0xffE9EAFF), secondaryVariant: Color(0xffD9E8FB)
           ),
           fontFamily: "Rubik"
       ),
@@ -45,11 +45,11 @@ class MyApp extends StatelessWidget {
             colorScheme: const ColorScheme(
                 background: Color(0xff121212), onBackground: Colors.white,
                 onError: Color(0xff804440), error: Color(0xffFBDBD9),
-                primary: Color(0xffD9E8FB), onPrimary: Color(0xff0A2F5E),
-                secondary: Color(0xffD9E8FB), onSecondary: Color(0xffD9E8FB),
+                primary: Color(0xff22232E), onPrimary: Color(0xff7E82D0),
+                secondary: Color(0xfffffcd6), onSecondary: Color(0xFF000000),
                 surface: Color(0xff2A2A2A), onSurface: Color(0xffB5BCC6),
                 brightness: Brightness.dark,
-                primaryVariant: Color(0xffFBD9E8), secondaryVariant: Color(0xffE8FBD9)
+                primaryVariant: Color(0xff22232E), secondaryVariant: Color(0xffD9E8FB)
             ),
             fontFamily: "Rubik"
         ),

@@ -32,7 +32,7 @@ class SettingsPage extends StatelessWidget {
                     "More",
                     style: TextStyle(
                         fontSize: 32,
-                        fontWeight: FontWeight.w300,
+                        fontWeight: FontWeight.w500,
                         color: Theme.of(context).colorScheme.onPrimary,
                         letterSpacing: 1),
                     overflow: TextOverflow.fade,
