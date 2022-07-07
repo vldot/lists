@@ -137,7 +137,7 @@ class _ItemsListState extends State<ItemsList> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(borderRadius)),
                                 backgroundColor: Theme.of(context).colorScheme.background,
-                                title: const Text("Are you sure you want to delete the list?"),
+                                title: const Text("Are you sure you want to delete this list?"),
                                 actions: [
                                   MaterialButton(
                                     child: const Text("YES"),
@@ -164,6 +164,7 @@ class _ItemsListState extends State<ItemsList> {
                                 myLists.severalLists[index].title,
                               style: TextStyle(
                                 fontSize: 18,
+                                fontWeight: myLists.activeList == index ? FontWeight.w500 : FontWeight.w400,
                                 color: myLists.activeList == index ? Theme.of(context).colorScheme.onPrimary : Theme.of(context).colorScheme.onSurface
                               ),
                             ),
@@ -288,9 +289,6 @@ class _ItemsListState extends State<ItemsList> {
                                           child: AnimatedDefaultTextStyle(
                                             duration: Duration(milliseconds: 500),
                                             style: TextStyle(
-                                                decoration: myLists.severalLists[myLists.activeList].checks[index]
-                                                    ? TextDecoration.lineThrough
-                                                    : TextDecoration.none,
                                                 fontSize: 17,
                                                 color: myLists
                                                     .severalLists[
@@ -298,8 +296,7 @@ class _ItemsListState extends State<ItemsList> {
                                                     .checks[index]
                                                     ? Theme.of(context)
                                                     .colorScheme
-                                                    .onBackground
-                                                    .withOpacity(.4)
+                                                    .onPrimary
                                                     : Theme.of(context)
                                                     .colorScheme
                                                     .onBackground),

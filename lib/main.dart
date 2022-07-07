@@ -31,25 +31,25 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
           colorScheme: const ColorScheme(
-              background: Color(0xffffffff), onBackground: Color(0xFF212121),
+              background: Color(0xffffffff), onBackground: Color(0xFF00005F),
               onError: Color(0xfffa7887), error: Colors.white,
-              primary: Color(0xffE9EAFF), onPrimary: Color(0xff8189FF),
-              secondary: Color(0xfffffcd6), onSecondary: Color(0xFF000000),
-              surface: Color(0xFFF5F5F5), onSurface: Color(0xFFBFBFBF),
+              primary: Color(0xffE9EFFE), onPrimary: Color(0xff668EE3),
+              secondary: Color(0xffE9EFFE), onSecondary: Color(0xff668EE3),
+              surface: Color(0xFFECF0F9), onSurface: Color(0xFF11141A),
               brightness: Brightness.light,
-              primaryVariant: Color(0xffE9EAFF), secondaryVariant: Color(0xffD9E8FB)
+              primaryVariant: Color(0xffF7F9FF), secondaryVariant: Color(0xffEAEFFF)
           ),
           fontFamily: "Rubik"
       ),
         darkTheme: ThemeData(
             colorScheme: const ColorScheme(
-                background: Color(0xff121212), onBackground: Colors.white,
+                background: Color(0xff121212), onBackground: Color(0xFFEAF0FF),
                 onError: Color(0xff804440), error: Color(0xffFBDBD9),
-                primary: Color(0xff22232E), onPrimary: Color(0xff7E82D0),
-                secondary: Color(0xfffffcd6), onSecondary: Color(0xFF000000),
-                surface: Color(0xff2A2A2A), onSurface: Color(0xffB5BCC6),
+                primary: Color(0xffEAF0FF), onPrimary: Color(0xff658EE2),
+                secondary: Color(0xffEAF0FF), onSecondary: Color(0xff658EE2),
+                surface: Color(0xff11141A), onSurface: Color(0xffECF0F9),
                 brightness: Brightness.dark,
-                primaryVariant: Color(0xff22232E), secondaryVariant: Color(0xffD9E8FB)
+                primaryVariant: Color(0xff07132D), secondaryVariant: Color(0xff07132D)
             ),
             fontFamily: "Rubik"
         ),
