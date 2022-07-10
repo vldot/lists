@@ -22,8 +22,9 @@ class _ItemsListState extends State<ItemsList> {
       var box = Hive.box<List<dynamic>>("listsBox");
       myLists.severalLists = box.get("lists") ?? [];
       return myLists.severalLists.isEmpty
-          ? GestureDetector(
-              onTap: () {
+          ? IconButton(
+              iconSize: 128,
+              onPressed: () {
                 MyLists().get();
                 showDialog(
                   context: context,
@@ -47,7 +48,7 @@ class _ItemsListState extends State<ItemsList> {
                       },
                     ),
                     actions: [
-                      MaterialButton(
+                      TextButton(
                         child: const Text("OK"),
                         onPressed: () {
                           if (_txt != "") {
@@ -61,111 +62,114 @@ class _ItemsListState extends State<ItemsList> {
                   ),
                 );
               },
-              child: Icon(Ionicons.add_circle_outline,
-                  size: 128, color: Theme.of(context).colorScheme.primary))
+              icon: Icon(Ionicons.add_circle_outline,
+                  color: Theme.of(context).colorScheme.primary))
           : Column(
                 children: [
-                  Divider(),
+                  Divider(height: 0,),
                   Container(
-                    height: 60,
-                    padding: EdgeInsets.symmetric(horizontal: borderRadius),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surface
+                    ),
+                    height: 100,
+                    padding: EdgeInsets.symmetric(horizontal: borderRadius, vertical: 20),
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       itemCount: myLists.severalLists.length+1,
                       itemBuilder: (BuildContext context, int index) {
                         return index == myLists.severalLists.length?
-                        GestureDetector(
-                          onTap: () {
-                            MyLists().get();
-                            showDialog(
-                              context: context,
-                              builder: (_) => AlertDialog(
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(borderRadius)),
-                                backgroundColor: Theme.of(context).colorScheme.background,
-                                title: const Text(""),
-                                content: TextField(
-                                  autofocus: true,
-                                  decoration: InputDecoration(
-                                    border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(borderRadius),
-                                        borderSide: BorderSide.none),
-                                    filled: true,
-                                    fillColor: Theme.of(context).colorScheme.surface,
-                                  ),
-                                  textCapitalization: TextCapitalization.sentences,
-                                  onChanged: (txt) {
-                                    _txt = txt;
-                                  },
-                                ),
-                                actions: [
-                                  MaterialButton(
-                                    child: const Text("OK"),
-                                    onPressed: () {
-                                      if (_txt != "") {
-                                        myLists.createList(_txt);
-                                        _txt = "";
-                                        Navigator.pop(context);
-                                      }
+                        Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: TextButton(
+                            onPressed: () {
+                              MyLists().get();
+                              showDialog(
+                                context: context,
+                                builder: (_) => AlertDialog(
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(borderRadius)),
+                                  backgroundColor: Theme.of(context).colorScheme.background,
+                                  title: const Text(""),
+                                  content: TextField(
+                                    autofocus: true,
+                                    decoration: InputDecoration(
+                                      border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(borderRadius),
+                                          borderSide: BorderSide.none),
+                                      filled: true,
+                                      fillColor: Theme.of(context).colorScheme.surface,
+                                    ),
+                                    textCapitalization: TextCapitalization.sentences,
+                                    onChanged: (txt) {
+                                      _txt = txt;
                                     },
                                   ),
-                                ],
-                              ),
-                            );
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.surface,
-                                borderRadius: BorderRadius.circular(borderRadius)
+                                  actions: [
+                                    TextButton(
+                                      child: const Text("OK"),
+                                      onPressed: () {
+                                        if (_txt != "") {
+                                          myLists.createList(_txt);
+                                          _txt = "";
+                                          Navigator.pop(context);
+                                        }
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.all(10),
+                              backgroundColor: Theme.of(context).colorScheme.secondary,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
                             ),
-                            padding: EdgeInsets.all(10),
-                            margin: EdgeInsets.all(8),
                             child: Text(
                               "+",
                               style: TextStyle(
                                   fontSize: 18,
-                                  color: Theme.of(context).colorScheme.onSurface
+                                  color: Theme.of(context).colorScheme.onSecondary
                               ),
                             ),
                           ),
                         )
-                        : GestureDetector(
-                          onLongPress: () {
-                            showDialog(
-                              context: context,
-                              builder: (_) => AlertDialog(
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(borderRadius)),
-                                backgroundColor: Theme.of(context).colorScheme.background,
-                                title: const Text("Are you sure you want to delete this list?"),
-                                actions: [
-                                  MaterialButton(
-                                    child: const Text("YES"),
-                                    onPressed: () {
-                                      myLists.deleteList(index);
-                                      Navigator.pop(context);
-                                    },
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                          onTap: () {
-                            myLists.changeList(index);
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: myLists.activeList == index ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.surface,
-                              borderRadius: BorderRadius.circular(borderRadius)
+                        : Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: TextButton(
+                            onLongPress: () {
+                              showDialog(
+                                context: context,
+                                builder: (_) => AlertDialog(
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(borderRadius)),
+                                  backgroundColor: Theme.of(context).colorScheme.background,
+                                  title: const Text("Are you sure you want to delete this list?"),
+                                  actions: [
+                                    TextButton(
+                                      child: const Text("YES"),
+                                      onPressed: () {
+                                        myLists.deleteList(index);
+                                        Navigator.pop(context);
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.all(10),
+                              backgroundColor: myLists.activeList == index ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.secondary,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
                             ),
-                            padding: EdgeInsets.all(10),
-                            margin: EdgeInsets.all(8),
+                            onPressed: () {
+                              myLists.changeList(index);
+                            },
                             child: Text(
                                 myLists.severalLists[index].title,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: myLists.activeList == index ? FontWeight.w500 : FontWeight.w400,
-                                color: myLists.activeList == index ? Theme.of(context).colorScheme.onPrimary : Theme.of(context).colorScheme.onSurface
+                                color: myLists.activeList == index ? Theme.of(context).colorScheme.onPrimary : Theme.of(context).colorScheme.onSecondary
                               ),
                             ),
                           ),
@@ -173,7 +177,7 @@ class _ItemsListState extends State<ItemsList> {
                       }
                     ),
                   ),
-                  Divider(),
+                  Divider(height: 0,),
                   myLists.severalLists[myLists.activeList].items.isEmpty?
                   Expanded(
                     child: Center(
@@ -183,15 +187,13 @@ class _ItemsListState extends State<ItemsList> {
                               borderRadius: BorderRadius.circular(borderRadius),
                               color: Theme.of(context)
                                   .colorScheme
-                                  .onBackground
-                                  .withOpacity(.05)),
+                                  .surface),
                           child: Icon(
                             Ionicons.documents_outline,
                             size: 96,
                             color: Theme.of(context)
                                 .colorScheme
-                                .onBackground
-                                .withOpacity(.6),
+                                .onSurface,
                           )),
                     ),
                   )
@@ -199,7 +201,8 @@ class _ItemsListState extends State<ItemsList> {
                     child: Container(
                       margin: EdgeInsets.all(borderRadius),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.primaryVariant,
+                        boxShadow: [BoxShadow(color: Colors.black12, offset: Offset(0, 1), blurRadius: 1)],
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(borderRadius)
                       ),
                       child: ListView.builder(
@@ -209,7 +212,7 @@ class _ItemsListState extends State<ItemsList> {
                           itemBuilder: (BuildContext context, int index) {
                             return Padding(
                               key: UniqueKey(),
-                              padding: EdgeInsets.symmetric(horizontal: borderRadius),
+                              padding: EdgeInsets.symmetric(horizontal: 0),
                               child: Dismissible(
                                 key: Key(myLists
                                     .severalLists[myLists.activeList].items[index]),
@@ -219,7 +222,6 @@ class _ItemsListState extends State<ItemsList> {
                                 background: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 20),
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(borderRadius),
                                       color: Theme.of(context).colorScheme.error),
                                   child: Row(
                                     children: [
@@ -242,7 +244,6 @@ class _ItemsListState extends State<ItemsList> {
                                 secondaryBackground: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 20),
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(borderRadius),
                                       color: Theme.of(context).colorScheme.error),
                                   child: Row(
                                     children: [
@@ -262,54 +263,50 @@ class _ItemsListState extends State<ItemsList> {
                                     ],
                                   ),
                                 ),
-                                child: GestureDetector(
-                                  onTap: () {
+                                child: TextButton(
+                                  style: TextButton.styleFrom(
+                                    padding: EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+                                  ),
+                                  onPressed: () {
                                     myLists.checkItem(index);
                                     Vibrate.feedback(FeedbackType.selection);
                                   },
-                                  child: Container(
-                                    width: MediaQuery.of(context).size.width,
-                                    padding: const EdgeInsets.symmetric(vertical: 4),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(borderRadius),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                          height: 17, width: 17,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(borderRadius),
-                                            border: Border.all(color: Theme.of(context).colorScheme.onPrimary, width: 2),
-                                            color: myLists.severalLists[myLists.activeList].checks[index]? Theme.of(context).colorScheme.onPrimary : Colors.transparent
-                                          ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.symmetric(horizontal: borderRadius, vertical: 8),
+                                        height: 17, width: 17,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(borderRadius),
+                                          border: Border.all(color: Theme.of(context).colorScheme.primary, width: 2),
+                                          color: myLists.severalLists[myLists.activeList].checks[index]? Theme.of(context).colorScheme.primary : Colors.transparent
+                                        ),
 
-                                        ),
-                                        Expanded(
-                                          child: AnimatedDefaultTextStyle(
-                                            duration: Duration(milliseconds: 500),
-                                            style: TextStyle(
-                                                fontSize: 17,
-                                                color: myLists
-                                                    .severalLists[
-                                                myLists.activeList]
-                                                    .checks[index]
-                                                    ? Theme.of(context)
-                                                    .colorScheme
-                                                    .onPrimary
-                                                    : Theme.of(context)
-                                                    .colorScheme
-                                                    .onBackground),
-                                            child: Text(
-                                              myLists.severalLists[myLists.activeList]
-                                                  .items[index],
-                                              overflow: TextOverflow.ellipsis,
-                                              maxLines: 2,
-                                            ),
+                                      ),
+                                      Expanded(
+                                        child: AnimatedDefaultTextStyle(
+                                          duration: Duration(milliseconds: 500),
+                                          style: TextStyle(
+                                              fontSize: 17,
+                                              color: myLists
+                                                  .severalLists[
+                                              myLists.activeList]
+                                                  .checks[index]
+                                                  ? Theme.of(context)
+                                                  .colorScheme
+                                                  .primary
+                                                  : Theme.of(context)
+                                                  .colorScheme
+                                                  .onBackground),
+                                          child: Text(
+                                            myLists.severalLists[myLists.activeList]
+                                                .items[index],
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 2,
                                           ),
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),

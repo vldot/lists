@@ -15,24 +15,24 @@ class TitleCard extends StatelessWidget {
       var box = Hive.box<List<dynamic>>("listsBox");
       myLists.severalLists = box.get("lists") ?? [];
       return Container(
-        height: 90,
-        padding: EdgeInsets.symmetric(vertical: 24, horizontal: borderRadius),
+        height: 100,
+        padding: EdgeInsets.symmetric(vertical: 24, horizontal: borderRadius*2),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
               child: Text(
-                "TaskTask",
+                "Lists",
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.onBackground,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w500, letterSpacing: 1,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w600, letterSpacing: 1,
                 ),
               ),
             ),
-            GestureDetector(
-              child: Icon(Ionicons.ellipsis_horizontal),
-              onTap: () {
+            IconButton(
+              icon: Icon(Ionicons.ellipsis_vertical),
+              onPressed: () {
                 Navigator.push(context, MaterialPageRoute<void>(
                 builder: (BuildContext context) => const SettingsPage()));
               },

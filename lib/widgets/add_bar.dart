@@ -17,8 +17,9 @@ class AddBar extends StatelessWidget {
         myLists.severalLists = box.get("lists")?? [];
         return myLists.severalLists.isEmpty? Container(): Container(
           width: MediaQuery.of(context).size.width,
-          margin: const EdgeInsets.all(20), padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+          margin: EdgeInsets.all(borderRadius), padding: EdgeInsets.symmetric(horizontal: 20, vertical: 4),
           decoration: BoxDecoration(
+            boxShadow: [BoxShadow(color: Colors.black12, offset: Offset(0, 1), blurRadius: 1)],
             borderRadius: BorderRadius.circular(borderRadius),
             color: Theme.of(context).colorScheme.surface
           ),
