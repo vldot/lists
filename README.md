@@ -12,8 +12,8 @@ The app simply allow you to make lists about whatever you want.
 - Dark and light mode
 
 ### Screenshots
-<img height="400" src=".\assets\readme\1.png"/>
-<img height="400" src=".\assets\readme\2.png"/>
+<img height="400" src="assets\readme\1.png"/>
+<img height="400" src="\assets\readme\2.png"/>
 
 ### Get it and support
 
