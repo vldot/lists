@@ -8,8 +8,12 @@ The app simply allow you to make lists about whatever you want.
 
 ### Features
 - Create lists easily to stay organized
-- Check each item when you are done !
+- Check items when you are done !
 - Dark and light mode
+
+### Photos
+![first](assets/readme/1.png)
+![second](assets/readme/2.png)
 
 ### Get it and support
 
