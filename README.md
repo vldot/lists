@@ -11,9 +11,9 @@ The app simply allow you to make lists about whatever you want.
 - Check items when you are done !
 - Dark and light mode
 
-### Photos
-![image](assets/readme/1.png)
-![image](assets/readme/2.png)
+### Screenshots
+![image](img src="assets/readme/1.png" height="400")
+![image](img src="assets/readme/2.png" height="400")
 
 ### Get it and support
 
