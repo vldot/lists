@@ -8,10 +8,12 @@ The app simply allow you to make lists about whatever you want.
 
 ### Features
 - Create lists easily to stay organized
-- Dark mode
+- Check each item when you are done !
+- Dark and light mode
 
 ### Get it and support
 
+[![support-me](https://www.buymeacoffee.com/assets/img/guidelines/download-assets-sm-1.svg)](https://www.buymeacoffee.com/arthurooo38)
 
 ### Contribution
 
