@@ -12,8 +12,8 @@ The app simply allow you to make lists about whatever you want.
 - Dark and light mode
 
 ### Photos
-![first](assets/readme/1.png)
-![second](assets/readme/2.png)
+![image](assets/readme/1.png)
+![image](assets/readme/2.png)
 
 ### Get it and support
 
