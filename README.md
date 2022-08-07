@@ -1,4 +1,4 @@
-# lists
+# LISTS
 
 This is an opensource app made for Android.
 - Made with Flutter
