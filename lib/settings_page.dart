@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:lists/variables.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({Key? key}) : super(key: key);
 
-  Future<void> launchUrl(String _url) async {
-    if (!await launch(_url)) throw 'Could not launch $_url';
+  Future<void> _launchUrl(_url) async {
+    if (!await launchUrl(_url, mode: LaunchMode.externalApplication)) {
+      throw 'Could not launch $_url';
+    }
   }
 
   @override
@@ -59,7 +62,7 @@ class SettingsPage extends StatelessWidget {
                   horizontal: borderRadius * 2, vertical: borderRadius / 2),
               child: TextButton(
                 onPressed: () {
-                  launchUrl("https://codeberg.org/arthurooo38/lists");
+                  _launchUrl(Uri.parse("https://codeberg.org/arthurooo38/lists"));
                 },
                 child: Padding(
                   padding: EdgeInsets.all(borderRadius),
@@ -83,7 +86,7 @@ class SettingsPage extends StatelessWidget {
                   horizontal: borderRadius * 2, vertical: borderRadius / 2),
               child: TextButton(
                 onPressed: () {
-                  launchUrl("https://www.buymeacoffee.com/arthurooo38");
+                  _launchUrl(Uri.parse("https://www.buymeacoffee.com/arthurooo38"));
                 },
                 child: Padding(
                   padding: EdgeInsets.all(borderRadius),
