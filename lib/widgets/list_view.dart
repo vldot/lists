@@ -412,33 +412,19 @@ class _ItemsListState extends State<ItemsList> {
                                       child: Row(
                                         children: [
                                           Container(
+                                            child: Icon(myLists
+                                                .severalLists[
+                                            myLists.activeList]
+                                                .checks[index]
+                                                ? Ionicons.checkbox_outline : Ionicons.square_outline, size: 22),
                                             margin: EdgeInsets.symmetric(
                                                 horizontal: borderRadius,
                                                 vertical: 8),
-                                            height: 17,
-                                            width: 17,
-                                            decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                        borderRadius),
-                                                border: Border.all(
-                                                    color: Theme.of(context)
-                                                        .colorScheme
-                                                        .primary,
-                                                    width: 2),
-                                                color: myLists
-                                                        .severalLists[
-                                                            myLists.activeList]
-                                                        .checks[index]
-                                                    ? Theme.of(context)
-                                                        .colorScheme
-                                                        .primary
-                                                    : Colors.transparent),
                                           ),
                                           Expanded(
                                             child: AnimatedDefaultTextStyle(
                                               duration:
-                                                  Duration(milliseconds: 500),
+                                                  Duration(milliseconds: 200),
                                               style: TextStyle(
                                                   fontSize: 17,
                                                   color: myLists
@@ -447,7 +433,7 @@ class _ItemsListState extends State<ItemsList> {
                                                           .checks[index]
                                                       ? Theme.of(context)
                                                           .colorScheme
-                                                          .primary
+                                                          .onBackground.withOpacity(.4)
                                                       : Theme.of(context)
                                                           .colorScheme
                                                           .onBackground),
