@@ -72,6 +72,18 @@ class MyLists extends ChangeNotifier{
     box.put("lists", severalLists);
   }
 
+  void editTitle(String new_title, int index) {
+    severalLists[index].title = new_title;
+    notifyListeners();
+    box.put("lists", severalLists);
+  }
+
+  void editItem(String new_txt, int indexList, int indexItem) {
+    severalLists[indexList].items[indexItem] = new_txt;
+    notifyListeners();
+    box.put("lists", severalLists);
+  }
+
 }
 
 
