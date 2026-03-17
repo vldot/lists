@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:lists/variables.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+import 'package:provider/provider.dart';
+import 'package:lists/recently_deleted_page.dart';
+import 'package:lists/theme_settings_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({Key? key}) : super(key: key);
@@ -16,7 +18,7 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -27,15 +29,13 @@ class SettingsPage extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    child: Text(
-                      "More ...",
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onBackground,
-                        fontSize: 28,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1,
-                      ),
+                  Text(
+                    "Settings",
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface,
+                      fontSize: 28,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1,
                     ),
                   ),
                   IconButton(
@@ -47,65 +47,204 @@ class SettingsPage extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(28),
-              child: Text(
-                "Hello\n"
-                "I'm Arthur, the developper behind this app. "
-                "Hope you will like it !",
-                style: TextStyle(fontSize: 16),
-                textAlign: TextAlign.start,
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: borderRadius * 2, vertical: borderRadius / 2),
-              child: TextButton(
-                onPressed: () {
-                  _launchUrl(Uri.parse("https://codeberg.org/arthurooo38/lists"));
-                },
-                child: Padding(
-                  padding: EdgeInsets.all(borderRadius),
-                  child: Row(
-                    children: [
-                      Icon(Ionicons.code_slash_outline),
-                      Text("   Source code"),
-                    ],
-                  ),
-                ),
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.all(10),
-                  backgroundColor: Theme.of(context).colorScheme.secondary,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(borderRadius)),
-                ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: borderRadius * 2, vertical: borderRadius / 2),
-              child: TextButton(
-                onPressed: () {
-                  _launchUrl(Uri.parse("https://www.buymeacoffee.com/arthurooo38"));
-                },
-                child: Padding(
-                  padding: EdgeInsets.all(borderRadius),
-                  child: Row(
-                    children: [
-                      Icon(Ionicons.cafe_outline),
-                      Text("   Support me"),
-                    ],
-                  ),
-                ),
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.all(10),
-                  backgroundColor: Theme.of(context).colorScheme.secondary,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(borderRadius)),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(borderRadius * 2),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Settings options
+                    _buildButton(
+                      context,
+                      icon: Ionicons.trash_outline,
+                      text: "Recently Deleted",
+                      subtitle: "Recover deleted lists",
+                      onPressed: () => _showRecentlyDeleted(context),
+                    ),
+
+                    _buildButton(
+                      context,
+                      icon: Ionicons.download_outline,
+                      text: "Export Data",
+                      subtitle: "Backup your lists",
+                      onPressed: () => _exportData(context),
+                    ),
+
+                    _buildButton(
+                      context,
+                      icon: Ionicons.color_palette_outline,
+                      text: "Theme",
+                      subtitle: "Light or dark mode",
+                      onPressed: () => _showThemeOptions(context),
+                    ),
+
+                    // Visual divider
+                    Container(
+                      margin: EdgeInsets.symmetric(vertical: borderRadius * 2),
+                      height: 1,
+                      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.1),
+                    ),
+
+                    // About section
+                    _buildSectionTitle("About"),
+
+                    _buildButton(
+                      context,
+                      icon: Ionicons.logo_github,
+                      text: "Source Code",
+                      subtitle: "View on GitHub",
+                      onPressed: () => _launchUrl(Uri.parse("https://github.com/vldot")),
+                    ),
+
+                    _buildButton(
+                      context,
+                      icon: Ionicons.cafe_outline,
+                      text: "Support My Work",
+                      subtitle: "Buy me a coffee",
+                      onPressed: () => _launchUrl(Uri.parse("https://ko-fi.com/vldot")),
+                    ),
+
+                    SizedBox(height: borderRadius * 2),
+
+                    // License info
+                    _buildSectionTitle("License"),
+                    _buildInfoText(
+                        context,
+                        "This app is licensed under GPL v3.0. You are free to use, modify, and distribute this software."
+                    ),
+                  ],
                 ),
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  void _showRecentlyDeleted(BuildContext context) {
+    // Navigate to Recently Deleted page
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => RecentlyDeletedPage()),
+    );
+
+    // Uncomment this when you create the RecentlyDeletedPage:
+    /*
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => RecentlyDeletedPage()),
+    );
+    */
+  }
+
+  void _exportData(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(borderRadius),
+        ),
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        title: Text("Export Data"),
+        content: Text("This feature is coming soon! You'll be able to backup and export your lists."),
+        actions: [
+          TextButton(
+            child: Text("OK"),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showThemeOptions(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => ThemeSettingsPage()),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: borderRadius),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w600,
+          color: Colors.blue,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInfoText(BuildContext context, String text) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: borderRadius),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 16,
+          height: 1.5,
+          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.8),
+        ),
+        textAlign: TextAlign.start,
+      ),
+    );
+  }
+
+  Widget _buildButton(BuildContext context, {
+    required IconData icon,
+    required String text,
+    String? subtitle,
+    required VoidCallback onPressed,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: borderRadius / 4),
+      child: SizedBox(
+        width: double.infinity,
+        child: TextButton(
+          onPressed: onPressed,
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.all(borderRadius),
+            backgroundColor: Theme.of(context).colorScheme.secondary,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(borderRadius)),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, size: 20),
+              SizedBox(width: borderRadius),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      text,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Theme.of(context).colorScheme.onSecondary,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Icon(
+                Ionicons.chevron_forward_outline,
+                size: 16,
+                color: Theme.of(context).colorScheme.onSecondary,
+              ),
+            ],
+          ),
         ),
       ),
     );

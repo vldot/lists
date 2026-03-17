@@ -24,7 +24,7 @@ class TitleCard extends StatelessWidget {
               child: Text(
                 "Lists",
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.onBackground,
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontSize: 28,
                   fontWeight: FontWeight.w600, letterSpacing: 1,
                 ),
