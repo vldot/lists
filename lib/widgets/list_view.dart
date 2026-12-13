@@ -173,36 +173,21 @@ class _ItemsListState extends State<ItemsList> {
                 title: Text('Delete', style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 onTap: () {
                   Navigator.pop(bottomSheetContext);
-                  // Show delete confirmation
-                  showDialog(
-                    context: context,
-                    builder: (BuildContext dialogContext) {
-                      return AlertDialog(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(borderRadius)),
-                        backgroundColor: Theme.of(context).colorScheme.surface,
-                        title: const Text("Delete list"),
-                        content: Text("Are you sure you want to delete '${myLists.severalLists[index].title}'?"),
-                        actions: [
-                          TextButton(
-                            child: const Text("CANCEL"),
-                            onPressed: () {
-                              Navigator.of(dialogContext).pop();
-                            },
-                          ),
-                          TextButton(
-                            child: const Text("DELETE"),
-                            style: TextButton.styleFrom(
-                                foregroundColor: Theme.of(context).colorScheme.error),
-                            onPressed: () {
-                              myLists.deleteList(index);
-                              Navigator.of(dialogContext).pop();
-                            },
-                          ),
-                        ],
-                      );
-                    },
-                  );
+                  final list = myLists.severalLists[index] as OneList;
+                  final wasOpen = myLists.activeList == index;
+                  myLists.deleteList(index);
+                  final messenger = ScaffoldMessenger.of(context);
+                  messenger.hideCurrentSnackBar();
+                  messenger.showSnackBar(SnackBar(
+                    content: Text('Deleted "${list.title}"',
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                    duration: Duration(seconds: 4),
+                    action: SnackBarAction(
+                      label: 'UNDO',
+                      onPressed: () =>
+                          myLists.undoDeleteList(list, index, wasOpen),
+                    ),
+                  ));
                 },
               ),
 
@@ -434,36 +419,23 @@ class _ItemsListState extends State<ItemsList> {
                           DismissDirection.startToEnd: 0.7, // 70% swipe required
                           DismissDirection.endToStart: 0.7,  // 70% swipe required
                         },
-                        // confirmDismiss allows us to show the delete option and wait for confirmation
-                        confirmDismiss: (direction) async {
-                          // Show a confirmation dialog instead of immediately deleting
-                          return await showDialog<bool>(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(borderRadius)),
-                                backgroundColor: Theme.of(context).colorScheme.surface,
-                                title: Text('Delete Item'),
-                                content: Text('Are you sure you want to delete this item?'),
-                                actions: <Widget>[
-                                  TextButton(
-                                    onPressed: () => Navigator.of(context).pop(false),
-                                    child: Text('Cancel'),
-                                  ),
-                                  TextButton(
-                                    onPressed: () => Navigator.of(context).pop(true),
-                                    style: TextButton.styleFrom(
-                                        foregroundColor: Theme.of(context).colorScheme.error),
-                                    child: Text('Delete'),
-                                  ),
-                                ],
-                              );
-                            },
-                          ) ?? false; // Return false if dialog is dismissed
-                        },
                         onDismissed: (direction) {
+                          final list = myLists.severalLists[myLists.activeList] as OneList;
+                          final text = list.items[index] as String;
+                          final checked = list.checks[index] as bool;
                           myLists.removeItem(index);
+                          final messenger = ScaffoldMessenger.of(context);
+                          messenger.hideCurrentSnackBar();
+                          messenger.showSnackBar(SnackBar(
+                            content: Text('Deleted "$text"',
+                                maxLines: 1, overflow: TextOverflow.ellipsis),
+                            duration: Duration(seconds: 4),
+                            action: SnackBarAction(
+                              label: 'UNDO',
+                              onPressed: () =>
+                                  myLists.restoreItem(list, index, text, checked),
+                            ),
+                          ));
                         },
                         background: Container(
                           padding: const EdgeInsets.symmetric(

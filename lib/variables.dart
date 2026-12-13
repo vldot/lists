@@ -60,6 +60,17 @@ class MyLists extends ChangeNotifier{
     box.put("lists", severalLists);
   }
 
+  /// Puts a deleted item back into [list], even if that list has been
+  /// deleted or other items have changed since.
+  void restoreItem(OneList list, int index, String text, bool checked) {
+    final i = index.clamp(0, list.items.length);
+    list.items.insert(i, text);
+    list.checks.insert(i, checked);
+    notifyListeners();
+    box.put("lists", severalLists);
+    box.put("deletedLists", deletedLists);
+  }
+
   void checkItem(int i) {
     severalLists[activeList].checks[i] = !severalLists[activeList].checks[i];
     notifyListeners();
@@ -98,6 +109,24 @@ class MyLists extends ChangeNotifier{
       box.put("lists", severalLists);
       box.put("deletedLists", deletedLists);
     }
+  }
+
+  /// Puts a just-deleted list back where it was, unless it has been restored
+  /// or deleted for good since.
+  void undoDeleteList(OneList list, int index, bool wasOpen) {
+    final deletedIndex = deletedLists.indexWhere((l) => identical(l, list));
+    if (deletedIndex == -1) return;
+    deletedLists.removeAt(deletedIndex);
+    list.deletedAt = null;
+
+    final i = index.clamp(0, severalLists.length);
+    severalLists.insert(i, list);
+    if (wasOpen) {activeList = i;}
+    else if (i <= activeList && severalLists.length > 1) {activeList++;}
+
+    notifyListeners();
+    box.put("lists", severalLists);
+    box.put("deletedLists", deletedLists);
   }
 
   // New: Permanently delete a list from recently deleted

@@ -156,4 +156,52 @@ void main() {
     }
     expect(titles(lists.severalLists), ['A']);
   });
+
+  group('undo deleting a list', () {
+    late MyLists myLists;
+    late OneList b;
+
+    setUp(() {
+      myLists = MyLists();
+      for (final title in ['A', 'B', 'C']) {
+        myLists.createList(title);
+      }
+      b = myLists.severalLists[1] as OneList;
+    });
+
+    test('puts the open list back in place, still open, and saves it', () async {
+      myLists.changeList(1);
+      myLists.deleteList(1);
+      myLists.undoDeleteList(b, 1, true);
+
+      expect(titles(myLists.severalLists), ['A', 'B', 'C']);
+      expect(myLists.activeList, 1);
+      expect(b.deletedAt, isNull);
+      expect(myLists.deletedLists, isEmpty);
+      final restarted = await restart();
+      expect(titles(restarted.severalLists), ['A', 'B', 'C']);
+      expect(restarted.deletedLists, isEmpty);
+    });
+
+    test('keeps another open list open', () {
+      myLists.changeList(2);
+      myLists.deleteList(1);
+      myLists.undoDeleteList(b, 1, false);
+
+      expect(titles(myLists.severalLists), ['A', 'B', 'C']);
+      expect(myLists.activeList, 2);
+    });
+
+    test('does nothing once the list was restored or deleted for good', () {
+      myLists.deleteList(1);
+      myLists.restoreList(0);
+      myLists.undoDeleteList(b, 1, false);
+      expect(titles(myLists.severalLists), ['A', 'C', 'B']);
+
+      myLists.deleteList(2);
+      myLists.permanentlyDeleteList(0);
+      myLists.undoDeleteList(b, 1, false);
+      expect(titles(myLists.severalLists), ['A', 'C']);
+    });
+  });
 }
