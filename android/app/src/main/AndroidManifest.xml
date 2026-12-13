@@ -2,7 +2,7 @@
     package="com.example.lists">
     <uses-permission android:name="android.permission.VIBRATE"/>
     <application
-        android:label="Lists"
+        android:label="lists"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

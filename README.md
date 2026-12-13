@@ -17,7 +17,7 @@ The app simply allow you to make lists about whatever you want.
 
 ### Get it and support
 
-[![support-me](https://www.buymeacoffee.com/assets/img/guidelines/download-assets-sm-1.svg)](https://www.buymeacoffee.com/arthurooo38)
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/vldot)
 
 ### Contribution
 
