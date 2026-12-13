@@ -7,6 +7,7 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import android.util.Log
 import androidx.annotation.RequiresApi
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -77,7 +78,7 @@ class MainActivity: FlutterActivity() {
             throw e
         }
         // The new file is safe by now, so failing to tidy up isn't a failed backup
-        try { removeOldBackups() } catch (e: Exception) { }
+        try { removeOldBackups() } catch (e: Exception) { Log.w(TAG, "Can't remove old backups", e) }
     }
 
     /** Keeps the newest file of each day, for the newest [DAYS_KEPT] days. */
@@ -88,19 +89,24 @@ class MainActivity: FlutterActivity() {
             collection,
             arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME),
             "${MediaStore.MediaColumns.RELATIVE_PATH} = ? AND " +
-                "${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ? AND " +
-                "${MediaStore.MediaColumns.OWNER_PACKAGE_NAME} = ?",
-            arrayOf("$FOLDER/", "$PREFIX%", packageName),
+                "${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?",
+            arrayOf("$FOLDER/", "$PREFIX%"),
             "${MediaStore.MediaColumns.DISPLAY_NAME} DESC"
         )?.use { cursor ->
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(0)
                 val day = cursor.getString(1).removePrefix(PREFIX).take(10)
                 if (day in days || days.size >= DAYS_KEPT) {
-                    contentResolver.delete(
-                        ContentUris.withAppendedId(collection, id),
-                        null, null
-                    )
+                    // Without storage permission only this app's own files
+                    // are listed; one that can't be deleted is left alone
+                    try {
+                        contentResolver.delete(
+                            ContentUris.withAppendedId(collection, id),
+                            null, null
+                        )
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Can't remove a backup", e)
+                    }
                 } else {
                     days.add(day)
                 }
@@ -109,6 +115,7 @@ class MainActivity: FlutterActivity() {
     }
 
     private companion object {
+        const val TAG = "LISTS_BACKUP"
         const val PREFIX = "lists_backup_"
         const val DAYS_KEPT = 7
         val FOLDER = "${Environment.DIRECTORY_DOCUMENTS}/Lists"
