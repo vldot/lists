@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:lists/search_page.dart';
 import 'package:lists/settings_page.dart';
 import 'package:lists/variables.dart';
 import 'package:provider/provider.dart';
@@ -30,12 +31,26 @@ class TitleCard extends StatelessWidget {
                 ),
               ),
             ),
-            IconButton(
-              icon: Icon(Ionicons.ellipsis_vertical),
-              onPressed: () {
-                Navigator.push(context, MaterialPageRoute<void>(
-                builder: (BuildContext context) => const SettingsPage()));
-              },
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: Icon(Ionicons.search_outline),
+                  tooltip: "Search",
+                  onPressed: () async {
+                    final result = await Navigator.push<SearchResult>(context,
+                        MaterialPageRoute(builder: (context) => const SearchPage()));
+                    if (result != null) myLists.openItem(result.list, result.item);
+                  },
+                ),
+                IconButton(
+                  icon: Icon(Ionicons.ellipsis_vertical),
+                  onPressed: () {
+                    Navigator.push(context, MaterialPageRoute<void>(
+                    builder: (BuildContext context) => const SettingsPage()));
+                  },
+                ),
+              ],
             )
           ],
         ),

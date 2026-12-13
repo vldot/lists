@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:lists/variables.dart';
@@ -19,6 +21,40 @@ class ItemsList extends StatefulWidget {
 
 class _ItemsListState extends State<ItemsList> {
   String _txt = "";
+  final _scroll = ScrollController();
+  final _flashKey = GlobalKey();
+  int? _flash; // the item pointed out after a search
+  Timer? _flashTimer;
+
+  @override
+  void dispose() {
+    _flashTimer?.cancel();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _pointOut(int item) {
+    _flash = item;
+    _flashTimer?.cancel();
+    _flashTimer = Timer(Duration(milliseconds: 1600), () {
+      if (mounted) setState(() => _flash = null);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _reveal(item));
+  }
+
+  /// Scrolls to the pointed out item. Items far down aren't built yet, so it
+  /// first jumps near the item.
+  void _reveal(int item, {bool retry = true}) {
+    final context = _flashKey.currentContext;
+    if (context != null) {
+      Scrollable.ensureVisible(context,
+          alignment: 0.3, duration: Duration(milliseconds: 250));
+    } else if (retry && _scroll.hasClients) {
+      _scroll.jumpTo((item * 48.0).clamp(0.0, _scroll.position.maxScrollExtent));
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _reveal(item, retry: false));
+    }
+  }
 
   Future<void> _exportList(BuildContext context, MyLists myLists, int listIndex) async {
     try {
@@ -204,6 +240,11 @@ class _ItemsListState extends State<ItemsList> {
     return Consumer<MyLists>(builder: (context, myLists, child) {
       var box = Hive.box<List<dynamic>>("listsBox");
       myLists.severalLists = box.get("lists") ?? [];
+      final highlight = myLists.highlightItem;
+      if (highlight != null) {
+        myLists.highlightItem = null;
+        _pointOut(highlight);
+      }
       return myLists.severalLists.isEmpty
           ? IconButton(
           iconSize: 128,
@@ -400,6 +441,7 @@ class _ItemsListState extends State<ItemsList> {
                   borderRadius:
                   BorderRadius.circular(borderRadius)),
               child: ListView.builder(
+                  controller: _scroll,
                   padding:
                   EdgeInsets.symmetric(vertical: borderRadius),
                   itemCount: myLists
@@ -493,7 +535,13 @@ class _ItemsListState extends State<ItemsList> {
                             ],
                           ),
                         ),
-                        child: TextButton(
+                        child: AnimatedContainer(
+                          key: index == _flash ? _flashKey : null,
+                          duration: Duration(milliseconds: 300),
+                          color: index == _flash
+                              ? Theme.of(context).colorScheme.primary.withOpacity(0.15)
+                              : Colors.transparent,
+                          child: TextButton(
                           style: TextButton.styleFrom(
                             padding: EdgeInsets.symmetric(
                                 vertical: 6, horizontal: 6),
@@ -593,6 +641,7 @@ class _ItemsListState extends State<ItemsList> {
                               ),
                             ],
                           ),
+                        ),
                         ),
                       ),
                     );

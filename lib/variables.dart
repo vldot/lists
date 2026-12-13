@@ -26,6 +26,8 @@ class MyLists extends ChangeNotifier{
   List<dynamic> severalLists = [];
   List<dynamic> deletedLists = []; // New: store recently deleted lists
   int activeList = 0;
+  /// An item to point out once its list is shown. Not saved.
+  int? highlightItem;
 
   MyLists() {
     _load();
@@ -81,6 +83,14 @@ class MyLists extends ChangeNotifier{
     activeList = i;
     notifyListeners();
     box.put("lists", severalLists);
+  }
+
+  /// Opens a list, pointing out one of its items if [item] is given.
+  void openItem(int list, int? item) {
+    if (list >= severalLists.length) return;
+    activeList = list;
+    highlightItem = item;
+    notifyListeners();
   }
 
   void createList(String title) {
