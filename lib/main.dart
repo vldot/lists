@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lists/auto_backup.dart';
 import 'package:lists/home.dart';
 import 'package:provider/provider.dart';
 import 'package:lists/variables.dart';
@@ -9,14 +10,18 @@ void main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(OneListAdapter());
 
-  var box = await Hive.openBox<List<dynamic>>('listsBox');
   await Hive.openBox<List<dynamic>>('listsBox');
+  await Hive.openBox('backup_settings');
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider<MyLists>(
           create: (context) => MyLists(),
+        ),
+        ChangeNotifierProvider<AutoBackup>(
+          lazy: false,
+          create: (context) => AutoBackup(context.read<MyLists>()),
         ),
         ChangeNotifierProvider<ThemeProvider>(
           create: (context) => ThemeProvider(),

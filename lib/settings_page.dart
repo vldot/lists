@@ -1,4 +1,8 @@
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:lists/auto_backup.dart';
+import 'package:lists/backup.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:lists/variables.dart';
@@ -62,12 +66,22 @@ class SettingsPage extends StatelessWidget {
                       onPressed: () => _showRecentlyDeleted(context),
                     ),
 
+                    Consumer<AutoBackup>(
+                      builder: (context, backup, child) => _buildButton(
+                        context,
+                        icon: Ionicons.download_outline,
+                        text: "Back up now",
+                        subtitle: _backupStatus(backup),
+                        onPressed: () => _backUp(context),
+                      ),
+                    ),
+
                     _buildButton(
                       context,
-                      icon: Ionicons.download_outline,
-                      text: "Export Data",
-                      subtitle: "Backup your lists",
-                      onPressed: () => _exportData(context),
+                      icon: Ionicons.push_outline,
+                      text: "Restore",
+                      subtitle: "Add lists from a backup file",
+                      onPressed: () => _importData(context),
                     ),
 
                     _buildButton(
@@ -138,24 +152,44 @@ class SettingsPage extends StatelessWidget {
     */
   }
 
-  void _exportData(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(borderRadius),
-        ),
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        title: Text("Export Data"),
-        content: Text("This feature is coming soon! You'll be able to backup and export your lists."),
-        actions: [
-          TextButton(
-            child: Text("OK"),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ],
-      ),
-    );
+  String _backupStatus(AutoBackup backup) {
+    if (backup.lastFailed) return "Last attempt failed";
+    final last = backup.lastBackup;
+    if (last == null) return "Saved automatically to Documents/Lists";
+    return "Last backup: ${DateFormat('d MMM, h:mm a').format(last)}";
+  }
+
+  Future<void> _backUp(BuildContext context) async {
+    final backup = context.read<AutoBackup>();
+    final messenger = ScaffoldMessenger.of(context);
+    final saved = await backup.backUp();
+    messenger.showSnackBar(SnackBar(
+      content: Text(saved
+          ? "Saved to Documents/Lists"
+          : backup.lastFailed
+              ? "Backup failed"
+              : "Nothing to back up"),
+    ));
+  }
+
+  Future<void> _importData(BuildContext context) async {
+    final myLists = context.read<MyLists>();
+    final messenger = ScaffoldMessenger.of(context);
+    String message;
+    try {
+      // No type filter: file providers often mislabel .json files
+      final file = await openFile();
+      if (file == null) return;
+      final added = myLists.importBackup(await readBackupFile(file));
+      message = added == 0
+          ? "Nothing new to import"
+          : "Imported $added ${added == 1 ? 'list' : 'lists'}";
+    } on FormatException {
+      message = "This isn't a valid Lists backup";
+    } catch (e) {
+      message = "Import failed";
+    }
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _showThemeOptions(BuildContext context) {

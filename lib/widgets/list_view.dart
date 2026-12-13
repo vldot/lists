@@ -56,7 +56,7 @@ class _ItemsListState extends State<ItemsList> {
       // Share the file using device's native share
       await Share.shareXFiles(
         [XFile(file.path)],
-        text: 'Exported list: ${list.title}',
+        text: list.title,
       );
 
     } catch (e) {
@@ -64,7 +64,7 @@ class _ItemsListState extends State<ItemsList> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Export failed'),
+            content: Text('Sharing failed'),
             backgroundColor: Colors.red,
           ),
         );
@@ -159,8 +159,8 @@ class _ItemsListState extends State<ItemsList> {
 
               // Export option
               ListTile(
-                leading: Icon(Ionicons.download_outline),
-                title: Text('Export'),
+                leading: Icon(Ionicons.share_social_outline),
+                title: Text('Share list'),
                 onTap: () {
                   Navigator.pop(bottomSheetContext);
                   _exportList(context, myLists, index);
@@ -223,7 +223,6 @@ class _ItemsListState extends State<ItemsList> {
           ? IconButton(
           iconSize: 128,
           onPressed: () {
-            MyLists().get();
             showDialog(
               context: context,
               builder: (_) => AlertDialog(
@@ -282,7 +281,6 @@ class _ItemsListState extends State<ItemsList> {
                     padding: const EdgeInsets.all(8),
                     child: TextButton(
                       onPressed: () {
-                        MyLists().get();
                         showDialog(
                           context: context,
                           builder: (_) => AlertDialog(

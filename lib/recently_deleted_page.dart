@@ -13,8 +13,6 @@ class RecentlyDeletedPage extends StatelessWidget {
       body: SafeArea(
         child: Consumer<MyLists>(
           builder: (context, myLists, child) {
-            myLists.get(); // Refresh data
-
             return Column(
               children: [
                 // Header

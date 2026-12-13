@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
+import 'package:lists/backup.dart';
 part 'variables.g.dart';
 
 double borderRadius = 16;
@@ -27,20 +27,24 @@ class MyLists extends ChangeNotifier{
   List<dynamic> deletedLists = []; // New: store recently deleted lists
   int activeList = 0;
 
-  void get() {
+  MyLists() {
+    _load();
+  }
+
+  void _load() {
     severalLists = box.get("lists") ?? [];
     deletedLists = box.get("deletedLists") ?? [];
     // Clean up old deleted lists (older than 30 days)
     _cleanupOldDeletedLists();
-    print("ok");
   }
 
   void _cleanupOldDeletedLists() {
     final thirtyDaysAgo = DateTime.now().subtract(Duration(days: 30));
+    final before = deletedLists.length;
     deletedLists.removeWhere((list) =>
     list.deletedAt != null && list.deletedAt!.isBefore(thirtyDaysAgo)
     );
-    box.put("deletedLists", deletedLists);
+    if (deletedLists.length != before) box.put("deletedLists", deletedLists);
   }
 
   void addItem(String txt) {
@@ -85,8 +89,9 @@ class MyLists extends ChangeNotifier{
       deletedLists.add(listToDelete);
       severalLists.removeAt(i);
 
-      // Adjust active list index
+      // Keep the open list selected, unless it's the one being deleted
       if(activeList == i) {activeList = 0;}
+      else if(i < activeList) {activeList--;}
       if(activeList >= severalLists.length) {activeList = 0;}
 
       notifyListeners();
@@ -125,6 +130,40 @@ class MyLists extends ChangeNotifier{
     notifyListeners();
     box.put("deletedLists", deletedLists);
   }
+
+  String exportBackup() => encodeBackup(severalLists, deletedLists);
+
+  /// Adds the lists of a backup to the current ones, and returns how many were
+  /// added. Existing lists are never changed; identical ones are skipped.
+  int importBackup(String source) {
+    final backup = decodeBackup(source);
+    final added = _addMissing(severalLists, backup.lists) +
+        _addMissing(deletedLists, backup.deletedLists);
+    if (added > 0) {
+      notifyListeners();
+      box.put("lists", severalLists);
+      box.put("deletedLists", deletedLists);
+    }
+    return added;
+  }
+
+  int _addMissing(List<dynamic> target, List<OneList> imported) {
+    int added = 0;
+    for (final list in imported) {
+      if (!target.any((existing) => _sameList(existing, list))) {
+        target.add(list);
+        added++;
+      }
+    }
+    return added;
+  }
+
+  // Hive stores dates with millisecond precision
+  bool _sameList(OneList a, OneList b) =>
+      a.title == b.title &&
+      a.created.millisecondsSinceEpoch == b.created.millisecondsSinceEpoch &&
+      listEquals(a.items, b.items) &&
+      listEquals(a.checks, b.checks);
 
   void editTitle(String new_title, int index) {
     severalLists[index].title = new_title;
